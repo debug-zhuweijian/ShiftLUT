@@ -17,3 +17,6 @@ logs/
 # 忽略虚拟环境
 venv/
 .conda/
+# Generated archives and full-resolution outputs
+results/
+.env
