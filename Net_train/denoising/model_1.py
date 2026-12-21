@@ -200,6 +200,7 @@ class OffsetShiftModule_basic(nn.Module):
     #contiguous offset_x and offset_y
     def __init__(self, in_channels):
         super().__init__()
+        # Eq. (1): O(F) 先提取空间特征，再用全局池化与 1x1 卷积产生每通道一对位移。
         self.conv_mlp = nn.Sequential(
             nn.Conv2d(in_channels, in_channels, kernel_size=3, padding=1),
             nn.ReLU(inplace=True),
@@ -219,6 +220,7 @@ class OffsetShiftModule_basic(nn.Module):
 
     def forward(self, x):
         N, C, H, W = x.shape
+        # Eq. (1): 输出 [N,2C,1,1]，前 C 个是 dy，后 C 个是 dx；训练时允许亚像素位移。
         offset = self.conv_mlp(x)
 
         if hasattr(self, 'accum'):
@@ -240,6 +242,7 @@ class OffsetShiftModule_basic(nn.Module):
         shift = torch.stack((norm_offset_x, norm_offset_y), dim=-1)
         shift = shift.view(N * C, 2)
         grid = base_grid.expand(N * C, H, W, 2)
+        # Eq. (2): 这里存的是反向采样位移，输出 (x,y) 读取 (x+dx,y+dy)，与论文的前向位移异号。
         grid = grid + shift.unsqueeze(1).unsqueeze(1)
         shifted = F.grid_sample(x_reshaped, grid, mode='bilinear', padding_mode='border', align_corners=True)
         shifted = shifted.view(N, C, H, W)

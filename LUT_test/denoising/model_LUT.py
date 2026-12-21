@@ -26,6 +26,7 @@ def Query(w, x, sample_d):
     if len(w.shape) > 1:
         weight = weight[...,None]
         
+    # Eq. (3): 文件已按步长抽样，所以取相邻节点 a1、a2，插值后暂不取整。
     ans = w[a1]*(1-weight) + w[a2]*weight
     return ans
     # return w[a1*sample_d]
@@ -49,6 +50,7 @@ class dwLUT(nn.Module):
         N,C,H,W = x.shape
         # x = F.pad(x, (1, 1, 1, 1), mode='reflect')
         x = F.pad(x, (1, 1, 1, 1), mode='replicate')
+        # 图 2(a) DW：展开 3×3 邻域，9 个插值结果相加后才除以 9、取整。
         unfolded = F.unfold(x.to(torch.float32), kernel_size=(3, 3), padding=0).to(torch.uint8) # (N, C*K*K, L)
         unfolded = unfolded.view(N, C, 9, -1).int()  # (N, C, K*K, L)
 
@@ -95,6 +97,7 @@ class pwLUT(nn.Module):
         x = x.int()
         N, C, H, W = x.shape
         out = torch.zeros(N, self.meta['OUT'], H, W, device=x.device)
+        # 图 2(a) PW：按输出聚合 16 个输入通道。ShiftPack 的首节点和必须在这里除以 16 之前还原。
         for outc in range(self.meta['OUT']):
             out[:, outc, ...] = torch.round(sum([Query(self.arr[f'i{c}o{outc}'], x[:,c,:,:], self.steps[f'i{c}o{outc}']) for c in range(16)])/16.0)
         return out
@@ -133,6 +136,7 @@ class LUT(nn.Module):
 
     @staticmethod
     def low_high(image):
+        # 图 2(a)：低 2 位取余，高 6 位向下整除。负输入同样满足 image = 4*xh + xl。
         xl = torch.remainder(image, 4)
         xh = torch.div(image, 4, rounding_mode='floor')
         return xl.to(torch.int16), xh.to(torch.int16)
@@ -142,6 +146,7 @@ class LUT(nn.Module):
         shifted = x.clone()
 
         for c in range(16):
+            # Eq. (2): 固化的采样位移按 (dy,dx) 排列；越界复制最近边缘。
             dy = constant_offset[0,c].item()
             dx = constant_offset[1,c].item()
             x_pad = F.pad(x[:,c], pad=(abs(dx), abs(dx), abs(dy), abs(dy)), mode='replicate')
@@ -161,6 +166,7 @@ class LUT(nn.Module):
 
             x_h = self.msb[i](x_h+32, False)+x_h
 
+            # 图 2(a)：低位只经过首个 DW 与残差后汇入高位主干。
             if i == 0:
                 x_l = self.lsb[i](x_l, False)+x_l
                 x_l.clamp_(0, 3)
@@ -189,6 +195,7 @@ def inference(module, x):
     batch_S4 = module(torch.rot90(x, 3, [2,3]), True)
     batch_S4 = torch.rot90(batch_S4, 1, [2,3])
 
+    # 四路预测先逆旋转，各自截断后求和；不是求平均。
     batch_S = sum(LUTclip(batch) for batch in [batch_S1, batch_S2, batch_S3, batch_S4])
     # print(batch_S.shape, N, C, H, W)
     batch_S = batch_S.reshape(N, C, batch_S.shape[-2], batch_S.shape[-1])

@@ -108,10 +108,12 @@ def Query(w, x, sample_d):
     b = x%sample_d
     weight = b/sample_d
         
+    # Eq. (3): 从原始密表读取相隔 s 的两点；权重是地址余数除以 s。
     ans = w[a1*sample_d]*(1-weight) + w[a2*sample_d]*weight
     return ans
 
 def cal(x, step_a, step_b):
+    # Eq. (3): 平均覆盖 64 个合法地址，节点 64 只用作右端点。
     ans = [np.abs(Query(x, i, step_a) - Query(x, i, step_b)).mean() for i in range(64)]
     return np.mean(ans)
 
@@ -136,6 +138,7 @@ def save_LUT(path, LUT, sample_d):
                 # N-N/s= N* (s-1)/s
                 # print(f'Step A: {step}')
                 step = 1
+                # Eq. (3): 把 s/(s-1) 移到阈值一侧；逐表取通过的最大步长，未通过则用 1。
                 for candidate_step in [2, 4, 8, 16]:
                     if cal(data, 1, candidate_step) < EPS*(1-1/candidate_step):
                         step = candidate_step

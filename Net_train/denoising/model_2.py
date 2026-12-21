@@ -206,6 +206,7 @@ class OffsetShiftModule_basic(nn.Module):
         N, C, H, W = x.shape
         shifted = torch.zeros_like(x)
         for c in range(self.cnum):
+            # Eq. (2): 固定整数位移等价于在复制边界后截取平移的窗口，无需插值网络。
             dy = self.offset[0,c].item()
             dx = self.offset[1,c].item()
             x_pad = F.pad(x[:,c], pad=(abs(dx), abs(dx), abs(dy), abs(dy)), mode='replicate')
@@ -215,6 +216,7 @@ class OffsetShiftModule_basic(nn.Module):
 
     def load_constant(self, file_path):
         offset_np = np.load(file_path)
+        # Eq. (1) → (2): 每层、每通道各自求样本均值；先平均再取整。
         offset_np = offset_np.mean(axis=-1)
         offset = torch.from_numpy(offset_np).round().int()
         self.offset.data = offset

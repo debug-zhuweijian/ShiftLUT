@@ -88,6 +88,7 @@ def cal(rank, world_size, model_G, valid, model_name):
         if rank == 0:
             os.makedirs(f"../offset_stat/{model_name}", exist_ok=True)
             for cnt in range(model_G.module.stacks+1):
+                # Eq. (1) → (2): 保存各样本预测值，第二阶段沿最后一维求均值并取整。
                 np.save(f"../offset_stat/{model_name}/msb_{cnt}.npy", model_G.module.msb[f"scs{cnt}"].accum) 
             # for cnt in range(Model.lsb_clip):
             #     np.save(f"../offset_stat/{model_name}/lsb_{cnt}.npy", model_G.module.lsb[f"scs{cnt}"].accum) 
