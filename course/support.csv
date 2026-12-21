@@ -1,0 +1,6 @@
+model,width_bound,observed_width,errors_outside,cases,values,dp48_max,flat_changed,flat_max
+dn,20,20,0,288,48806220,0,2788467,16
+jpeg,20,19,0,58,20717068,0,733140,17
+sr0,2,2,0,19,11355408,0,353835,56
+sr1,3,3,0,19,11355408,0,579412,45
+sr7,14,12,0,19,11355408,0,1593396,34
