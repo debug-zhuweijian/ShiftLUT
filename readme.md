@@ -2,15 +2,15 @@
 
 [![arXiv](https://img.shields.io/badge/arXiv-2603.00906-b31b1b.svg)](https://arxiv.org/abs/2603.00906) [![Conference](https://img.shields.io/badge/CVPR-2026-blue)](https://cvpr.thecvf.com/)
 
-## ShiftLUT 图像复原的边界等价融合与显存受限推理
+## 论文复现与改进
 
-**[课程报告 report.md](report.md)**　[相关工作综述](related_work.md)　[文献 Agent](agent/SKILL.md)　[CUDA 实现](shiftpack/pullback.cu)　[实验数据](course/)
+**[课程报告 report.md](report.md)**　[相关工作综述](related_work.md)　[文献检索 Agent](agent/SKILL.md)　[实验数据](course/)
 
-当空间位移与卷积核偏移合并时，复制边界的处理顺序会改变输出。五个公开模型共 403 组实验中，直接合并偏移产生 6,048,250 个差异值；分别限制中心与邻域坐标后，全部 103,589,512 个通道值与参考路径一致。
+ShiftLUT 通过逐通道位移扩大感受野，采用非对称双分支减少冗余计算，再按插值误差压缩查找表。本项目使用作者发布的五套模型，复现了灰度去噪、JPEG 去压缩伪影和四倍超分辨率。
 
-在 RTX 3080 上对 3840 × 2160 灰度拼接图去噪，每个特征缓冲区限存 64 行时，按位移方向回推比逐层对称扩展少计算 18.80% 的特征行，中位时延从 398.52 ms 降到 323.46 ms。
+在复现基础上，[CUDA 融合内核](shiftpack/pullback.cu)保留了图像边界的两次坐标限制，[分带算法](shiftpack/bands.py)按通道位移计算各层需要保留的行。在 403 组配对实验中，融合输出与对应参考结果逐值一致。
 
-[![单次截断与逐层限制坐标的边界误差](course/edge-profile.png)](report.md)
+[![去噪、JPEG 去压缩伪影和四倍超分辨率的输入、复原结果与参考图](course/reconstruction.png)](report.md)
 
 ---
 
