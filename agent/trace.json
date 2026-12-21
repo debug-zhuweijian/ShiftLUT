@@ -1,243 +1,562 @@
 {
   "date": "2026-12-21",
+  "provider": "OpenAlex",
   "model_requested": "deepseek-flash",
   "calls": [
     {
-      "stage": "search_1",
+      "stage": "draft",
       "model": "deepseek-flash",
-      "prompt_tokens": 4278,
-      "completion_tokens": 175,
+      "prompt_tokens": 442,
+      "completion_tokens": 172,
       "status": "accepted"
     },
     {
-      "stage": "search_2",
+      "stage": "improve_N2",
       "model": "deepseek-flash",
-      "prompt_tokens": 4907,
-      "completion_tokens": 198,
+      "prompt_tokens": 1528,
+      "completion_tokens": 68,
+      "status": "accepted"
+    },
+    {
+      "stage": "debug_N4",
+      "model": "deepseek-flash",
+      "prompt_tokens": 1544,
+      "completion_tokens": 71,
+      "status": "accepted"
+    },
+    {
+      "stage": "improve_N1",
+      "model": "deepseek-flash",
+      "prompt_tokens": 1775,
+      "completion_tokens": 69,
+      "status": "accepted"
+    },
+    {
+      "stage": "improve_N6",
+      "model": "deepseek-flash",
+      "prompt_tokens": 2005,
+      "completion_tokens": 60,
       "status": "accepted"
     },
     {
       "stage": "synthesis",
       "model": "deepseek-flash",
-      "prompt_tokens": 5563,
+      "prompt_tokens": 9715,
+      "completion_tokens": 1066,
+      "status": "accepted"
+    },
+    {
+      "stage": "source_revision",
+      "model": "deepseek-flash",
+      "prompt_tokens": 10953,
+      "completion_tokens": 889,
+      "status": "accepted"
+    },
+    {
+      "stage": "source_revision",
+      "model": "deepseek-flash",
+      "prompt_tokens": 11122,
+      "completion_tokens": 771,
+      "status": "accepted"
+    },
+    {
+      "stage": "source_revision",
+      "model": "deepseek-flash",
+      "prompt_tokens": 11214,
+      "completion_tokens": 910,
+      "status": "accepted"
+    },
+    {
+      "stage": "proofread",
+      "model": "deepseek-flash",
+      "prompt_tokens": 4647,
       "completion_tokens": 685,
       "status": "accepted"
     }
   ],
-  "rounds": [
+  "tree": [
     {
-      "gap": "最接近的是加性模型可辨识性/函数ANOVA（P16）与无损LUT分解压缩（P10、P13、P11）。前者指出主效应与交互效应可在不影响预测下自由转移，即存在等价类；后者已对任意查表数组做分解、自相似与多级无损压缩。尚未见证据表明有工作针对ShiftLUT式多一维子表插值求和的聚合结构，利用“只保留首节点和+节点差分/预测+聚合后取整前加回”的特定等价类编码，并配合Q6逐地址校验与分页选择来保证相对已发布模型逐输出一致。",
+      "id": "N0",
+      "parent": null,
+      "action": "seed",
+      "goal": "定位目标论文",
       "queries": [
-        "additive model identifiability equivalence class encoding",
-        "lossless LUT compression additive decomposition",
-        "functional ANOVA pure interaction effects compression"
-      ]
+        "ShiftLUT"
+      ],
+      "hits": [
+        "P1"
+      ],
+      "new": [
+        "P1"
+      ],
+      "facets": [
+        "查表复原",
+        "空间位移"
+      ],
+      "score": 5
     },
     {
-      "gap": "最接近的是P16（功能性ANOVA可辨识分解，讲加性模型主效应与交互效应可在不改变预测的情况下转移，即等价类）与P10/P13（CompressedLUT 无损表压缩，用分解、自相似与多级编码，可视为表本身差分/分解压缩的先例）。P9的DI只在索引侧做差分寻址，未做存储侧等价类编码；P2/P3/P8属采样或量化有损压缩。尚缺证据：是否有工作把加性可辨识性/等价类代表直接用于LUT部署包的无损编码，即固定输出聚合后仅存首节点和并差分节点、在取整前加回，从而保证逐点等价且不改查询地址与插值。",
+      "id": "N1",
+      "parent": "N0",
+      "action": "draft",
+      "goal": "寻找已发表的图像复原查表方法及其加速工作，评估 ShiftLUT 的查表结构是否为既有思路的延伸",
       "queries": [
-        "identifiable additive decomposition lossless table encoding",
-        "canonical additive representation lookup table compression",
-        "main effect interaction equivalence lookup table storage"
-      ]
+        "look-up table image restoration",
+        "image restoration lookup table",
+        "efficient lookup table super-resolution"
+      ],
+      "hits": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P7",
+        "P8",
+        "P12",
+        "P14"
+      ],
+      "new": [
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P7",
+        "P8",
+        "P12",
+        "P14"
+      ],
+      "facets": [
+        "查表复原",
+        "边界与分块"
+      ],
+      "score": 8
+    },
+    {
+      "id": "N2",
+      "parent": "N0",
+      "action": "draft",
+      "goal": "寻找通道位移、空间位移与算子融合的相关工作，判断将位移反推至邻域读取并编译置换是否已有先例",
+      "queries": [
+        "depthwise pointwise fusion",
+        "channel shift convolution",
+        "spatial shift operator"
+      ],
+      "hits": [
+        "P15",
+        "P16",
+        "P18",
+        "P19",
+        "P21",
+        "P23"
+      ],
+      "new": [
+        "P15",
+        "P16",
+        "P18",
+        "P19",
+        "P21",
+        "P23"
+      ],
+      "facets": [
+        "空间位移",
+        "算子融合",
+        "边界与分块"
+      ],
+      "score": 10
+    },
+    {
+      "id": "N3",
+      "parent": "N0",
+      "action": "draft",
+      "goal": "寻找精确分块推理、边界填充误差与图块推理一致性的证据，区分边界约束机制的新颖性",
+      "queries": [
+        "tile-based inference",
+        "tiled inference boundary artifact",
+        "exact tiled convolution"
+      ],
+      "hits": [
+        "P29",
+        "P32",
+        "P33",
+        "P34",
+        "P35",
+        "P36",
+        "P44"
+      ],
+      "new": [
+        "P29",
+        "P32",
+        "P33",
+        "P34",
+        "P35",
+        "P36",
+        "P44"
+      ],
+      "facets": [
+        "边界与分块"
+      ],
+      "score": 6
+    },
+    {
+      "id": "N4",
+      "parent": "N2",
+      "action": "improve",
+      "goal": "寻找将空间位移位移算子融合或反推至邻域读取端、以及深度卷积与逐点卷积融合的既有工作，以质疑位移编译置换机制的新颖性",
+      "queries": [
+        "fused depthwise convolution",
+        "shifted window convolution"
+      ],
+      "hits": [],
+      "new": [],
+      "facets": [],
+      "score": 0
+    },
+    {
+      "id": "N5",
+      "parent": "N4",
+      "action": "debug",
+      "goal": "寻找把空间位移或置换吸收进卷积读取索引、以及把四路旋转或多方向卷积合成统一核的既有工作，以质疑位移编译与旋转合成机制的新颖性",
+      "queries": [
+        "learned spatial shift",
+        "shift-invariant convolution indexing"
+      ],
+      "hits": [
+        "P53"
+      ],
+      "new": [
+        "P53"
+      ],
+      "facets": [
+        "空间位移"
+      ],
+      "score": 3
+    },
+    {
+      "id": "N6",
+      "parent": "N1",
+      "action": "improve",
+      "goal": "寻找将空间位移、通道置换或旋转四路等机制吸收进卷积读取索引或统一核的既有工作，以质疑位移编译置换与旋转合成机制的新颖性",
+      "queries": [
+        "spatial shift convolution indexing",
+        "shift kernel fusion indexing"
+      ],
+      "hits": [
+        "P63",
+        "P67",
+        "P68",
+        "P69",
+        "P73"
+      ],
+      "new": [
+        "P63",
+        "P67",
+        "P68",
+        "P69",
+        "P73"
+      ],
+      "facets": [
+        "空间位移",
+        "算子融合",
+        "边界与分块"
+      ],
+      "score": 10
+    },
+    {
+      "id": "N7",
+      "parent": "N6",
+      "action": "improve",
+      "goal": "寻找将空间位移直接吸收进卷积读取索引、或深度卷积与逐点卷积融合的既有工作，以质疑把位移编译进索引的新颖性",
+      "queries": [
+        "shift operator indexing convolution",
+        "depthwise pointwise kernel fusion"
+      ],
+      "hits": [
+        "P15",
+        "P16",
+        "P80",
+        "P82"
+      ],
+      "new": [
+        "P80",
+        "P82"
+      ],
+      "facets": [
+        "算子融合",
+        "边界与分块"
+      ],
+      "score": 6
     }
   ],
-  "unique": 51,
   "searches": [
     {
       "term": "ShiftLUT",
       "mode": "title",
-      "reason": "seed",
+      "reason": "N0",
       "ids": [
         "https://doi.org/10.1109/cvpr54509.2026.02795"
       ]
     },
     {
-      "term": "look up table compression for efficient image restoration",
+      "term": "look-up table image restoration",
       "mode": "title",
-      "reason": "seed",
+      "reason": "N1",
       "ids": [
-        "https://doi.org/10.1109/cvpr52733.2024.02458"
-      ]
-    },
-    {
-      "term": "TinyLUT",
-      "mode": "title",
-      "reason": "seed",
-      "ids": [
-        "https://doi.org/10.52202/079017-2709"
-      ]
-    },
-    {
-      "term": "MuLUT cooperating multiple",
-      "mode": "title",
-      "reason": "seed",
-      "ids": [
-        "https://doi.org/10.1007/978-3-031-19797-0_14"
-      ]
-    },
-    {
-      "term": "MuLUT cooperating multiple",
-      "mode": "fulltext",
-      "reason": "seed",
-      "ids": [
-        "https://doi.org/10.1007/978-3-031-19797-0_14",
-        "https://doi.org/10.1109/tpami.2024.3401048",
-        "https://doi.org/10.1109/cvpr52734.2025.02154",
+        "https://doi.org/10.1109/cvpr52733.2024.02458",
         "https://doi.org/10.52202/079017-2709",
-        "https://doi.org/10.1007/s11263-023-01843-5",
-        "https://doi.org/10.1109/icassp55912.2026.11461965"
+        "https://doi.org/10.1109/tpami.2024.3401048",
+        "https://doi.org/10.48550/arxiv.2612.17971",
+        "https://doi.org/10.1109/cvpr54509.2026.02795"
       ]
     },
     {
-      "term": "AutoLUT LUT super resolution",
+      "term": "image restoration lookup table",
       "mode": "title",
-      "reason": "seed",
-      "ids": [
-        "https://doi.org/10.1109/cvpr52734.2025.02154"
-      ]
-    },
-    {
-      "term": "DILUT difference indexed",
-      "mode": "title",
-      "reason": "seed",
-      "ids": [
-        "https://doi.org/10.48550/arxiv.2612.17971"
-      ]
-    },
-    {
-      "term": "compression of lookup tables",
-      "mode": "title",
-      "reason": "seed",
-      "ids": [
-        "https://doi.org/10.48550/arxiv.2609.36634",
-        "https://doi.org/10.1109/dsd.2014.53",
-        "https://doi.org/10.1364/ao.47.005986",
-        "https://doi.org/10.1145/3626202.3637575",
-        "https://doi.org/10.1109/lsp.2005.862604",
-        "https://doi.org/10.1016/b978-187870747-5/50010-1"
-      ]
-    },
-    {
-      "term": "purifying interaction effects functional ANOVA",
-      "mode": "title",
-      "reason": "seed",
-      "ids": [
-        "https://doi.org/10.48550/arxiv.1911.04974"
-      ]
-    },
-    {
-      "term": "additive model identifiability equivalence class encoding",
-      "mode": "title",
-      "reason": "model round 1",
+      "reason": "N1",
       "ids": []
     },
     {
-      "term": "additive model identifiability equivalence class encoding",
+      "term": "image restoration lookup table",
       "mode": "fulltext",
-      "reason": "model round 1",
+      "reason": "N1",
       "ids": [
-        "https://openalex.org/W3026916487",
-        "https://doi.org/10.48550/arxiv.1911.04974",
-        "https://doi.org/10.1214/19-aos1878",
-        "https://doi.org/10.48550/arxiv.1802.06310",
-        "https://doi.org/10.48550/arxiv.2404.05148",
-        "https://doi.org/10.52202/075280-2186"
-      ]
-    },
-    {
-      "term": "lossless LUT compression additive decomposition",
-      "mode": "title",
-      "reason": "model round 1",
-      "ids": []
-    },
-    {
-      "term": "lossless LUT compression additive decomposition",
-      "mode": "fulltext",
-      "reason": "model round 1",
-      "ids": [
-        "https://doi.org/10.3390/app16062873",
-        "https://doi.org/10.48550/arxiv.2608.15602",
+        "https://doi.org/10.52202/068431-2218",
+        "https://doi.org/10.1109/icip.2001.958986",
+        "https://doi.org/10.52202/079017-4243",
+        "https://doi.org/10.1007/978-3-031-19790-1_19",
         "https://doi.org/10.1007/978-3-032-37556-8_21",
-        "https://openalex.org/W2963044948",
-        "https://doi.org/10.1155/2013/825673",
-        "https://doi.org/10.48550/arxiv.2405.13155"
+        "https://doi.org/10.1007/978-3-031-72967-6_6"
       ]
     },
     {
-      "term": "functional ANOVA pure interaction effects compression",
+      "term": "efficient lookup table super-resolution",
       "mode": "title",
-      "reason": "model round 1",
-      "ids": []
-    },
-    {
-      "term": "functional ANOVA pure interaction effects compression",
-      "mode": "fulltext",
-      "reason": "model round 1",
+      "reason": "N1",
       "ids": [
-        "https://doi.org/10.48550/arxiv.2412.17152",
-        "https://doi.org/10.1016/j.joca.2004.08.004",
-        "https://doi.org/10.48550/arxiv.2007.00823",
-        "https://doi.org/10.82308/272",
-        "https://doi.org/10.1080/14992020902971349",
-        "https://doi.org/10.3171/2014.11.jns141741"
+        "https://doi.org/10.1007/978-3-031-19790-1_19",
+        "https://doi.org/10.24963/ijcai.2024/95",
+        "https://doi.org/10.1007/s11263-025-02516-1",
+        "https://doi.org/10.1109/iscas58744.2024.10558295"
       ]
     },
     {
-      "term": "identifiable additive decomposition lossless table encoding",
+      "term": "depthwise pointwise fusion",
       "mode": "title",
-      "reason": "model round 2",
+      "reason": "N2",
       "ids": []
     },
     {
-      "term": "identifiable additive decomposition lossless table encoding",
+      "term": "depthwise pointwise fusion",
       "mode": "fulltext",
-      "reason": "model round 2",
+      "reason": "N2",
       "ids": [
-        "https://doi.org/10.1007/s11222-023-10323-2",
-        "https://doi.org/10.3390/e27080864",
-        "https://doi.org/10.1109/lsp.2026.3695827",
-        "https://doi.org/10.5281/zenodo.20434628",
-        "https://openalex.org/W7238583630",
-        "https://doi.org/10.48550/arxiv.2612.08099"
+        "https://doi.org/10.1145/3677333.3678153",
+        "https://doi.org/10.48550/arxiv.1909.01026",
+        "https://doi.org/10.1007/s11227-026-08526-1",
+        "https://doi.org/10.3390/electronics12071571",
+        "https://doi.org/10.1145/3768184.3768272",
+        "https://doi.org/10.1109/ijcnn54540.2023.10191047"
       ]
     },
     {
-      "term": "canonical additive representation lookup table compression",
+      "term": "channel shift convolution",
       "mode": "title",
-      "reason": "model round 2",
-      "ids": []
-    },
-    {
-      "term": "canonical additive representation lookup table compression",
-      "mode": "fulltext",
-      "reason": "model round 2",
+      "reason": "N2",
       "ids": [
-        "https://doi.org/10.4230/lipics.esa.2024.54",
-        "https://doi.org/10.5281/zenodo.23484547",
-        "https://doi.org/10.48550/arxiv.2608.03229",
-        "https://doi.org/10.1109/access.2021.3101578",
-        "https://doi.org/10.5281/zenodo.20880424",
-        "https://doi.org/10.48550/arxiv.2606.03191"
+        "https://doi.org/10.1109/acie61839.2024.00027",
+        "https://doi.org/10.3390/math12203279",
+        "https://doi.org/10.1002/lpor.202400435",
+        "https://doi.org/10.1109/jetcas.2022.3173649",
+        "https://doi.org/10.1016/j.displa.2025.102983",
+        "https://doi.org/10.1109/milcom.1999.822693"
       ]
     },
     {
-      "term": "main effect interaction equivalence lookup table storage",
+      "term": "spatial shift operator",
       "mode": "title",
-      "reason": "model round 2",
+      "reason": "N2",
+      "ids": [
+        "https://doi.org/10.5281/zenodo.21814828"
+      ]
+    },
+    {
+      "term": "tile-based inference",
+      "mode": "title",
+      "reason": "N3",
+      "ids": [
+        "https://openalex.org/W7239468029",
+        "https://doi.org/10.6028/jres.126.009",
+        "https://doi.org/10.23919/date69613.2026.11539392",
+        "https://doi.org/10.1109/icicr69256.2026.00013",
+        "https://doi.org/10.1561/116.00000015",
+        "https://doi.org/10.48550/arxiv.2604.02110"
+      ]
+    },
+    {
+      "term": "tiled inference boundary artifact",
+      "mode": "title",
+      "reason": "N3",
       "ids": []
     },
     {
-      "term": "main effect interaction equivalence lookup table storage",
+      "term": "tiled inference boundary artifact",
       "mode": "fulltext",
-      "reason": "model round 2",
+      "reason": "N3",
       "ids": [
-        "https://doi.org/10.1007/s11023-013-9333-3",
-        "https://doi.org/10.1007/s00202-026-03724-9",
-        "https://openalex.org/W2401312578",
-        "https://doi.org/10.71781/11085",
-        "https://doi.org/10.5451/unibas-007115625",
-        "https://openalex.org/W185182475"
+        "https://doi.org/10.48550/arxiv.2607.18990",
+        "https://doi.org/10.1109/iccv51701.2025.01218",
+        "https://doi.org/10.1145/3687981",
+        "https://doi.org/10.3390/systems14050508",
+        "https://doi.org/10.1145/3550469.3555403",
+        "https://doi.org/10.5281/zenodo.24432868"
+      ]
+    },
+    {
+      "term": "exact tiled convolution",
+      "mode": "title",
+      "reason": "N3",
+      "ids": []
+    },
+    {
+      "term": "exact tiled convolution",
+      "mode": "fulltext",
+      "reason": "N3",
+      "ids": [
+        "https://doi.org/10.6028/jres.126.009",
+        "https://doi.org/10.1007/bf01212412",
+        "https://doi.org/10.21203/rs.3.rs-11858209/v1",
+        "https://doi.org/10.23919/date56975.2023.10136985",
+        "https://doi.org/10.1109/access.2021.3069906",
+        "https://doi.org/10.5281/zenodo.24788181"
+      ]
+    },
+    {
+      "term": "fused depthwise convolution",
+      "mode": "title",
+      "reason": "N4",
+      "ids": [
+        "https://doi.org/10.1016/j.eswa.2025.126596",
+        "https://doi.org/10.3390/jmse9070753",
+        "https://doi.org/10.23919/ccc58697.2023.10240650"
+      ]
+    },
+    {
+      "term": "shifted window convolution",
+      "mode": "title",
+      "reason": "N4",
+      "ids": [
+        "https://doi.org/10.1364/oe.19.014671",
+        "https://doi.org/10.1109/jetcas.2022.3173649",
+        "https://doi.org/10.7507/1001-5515.202504039",
+        "https://doi.org/10.1109/idciot64235.2025.10915085",
+        "https://doi.org/10.1364/ao.619890",
+        "https://doi.org/10.1109/jsen.2024.3423795"
+      ]
+    },
+    {
+      "term": "learned spatial shift",
+      "mode": "title",
+      "reason": "N5",
+      "ids": [
+        "https://doi.org/10.1109/tcsvt.2025.3556708",
+        "https://doi.org/10.1006/appe.1997.0132",
+        "https://doi.org/10.31223/x53h3n",
+        "https://doi.org/10.5281/zenodo.24536567"
+      ]
+    },
+    {
+      "term": "shift-invariant convolution indexing",
+      "mode": "title",
+      "reason": "N5",
+      "ids": []
+    },
+    {
+      "term": "shift-invariant convolution indexing",
+      "mode": "fulltext",
+      "reason": "N5",
+      "ids": [
+        "https://doi.org/10.1109/cvpr46437.2021.00377",
+        "https://doi.org/10.1093/mnras/stv632",
+        "https://doi.org/10.52202/068431-2591",
+        "https://doi.org/10.1109/icpr.2016.7899932",
+        "https://doi.org/10.1109/phm-xian66756.2025.11427641",
+        "https://doi.org/10.1109/tip.2017.2765830"
+      ]
+    },
+    {
+      "term": "spatial shift convolution indexing",
+      "mode": "title",
+      "reason": "N6",
+      "ids": []
+    },
+    {
+      "term": "spatial shift convolution indexing",
+      "mode": "fulltext",
+      "reason": "N6",
+      "ids": [
+        "https://doi.org/10.1109/cvpr.2018.00951",
+        "https://doi.org/10.1109/iccv.2019.00353",
+        "https://doi.org/10.1007/s10489-020-01698-0",
+        "https://doi.org/10.1109/jstsp.2017.2726981",
+        "https://doi.org/10.1109/cvpr46437.2021.00377",
+        "https://doi.org/10.1002/9781394318599.ch06"
+      ]
+    },
+    {
+      "term": "shift kernel fusion indexing",
+      "mode": "title",
+      "reason": "N6",
+      "ids": []
+    },
+    {
+      "term": "shift kernel fusion indexing",
+      "mode": "fulltext",
+      "reason": "N6",
+      "ids": [
+        "https://doi.org/10.48550/arxiv.2406.06858",
+        "https://doi.org/10.7298/ybdg-yr88",
+        "https://doi.org/10.5753/sblp.2026.28579",
+        "https://doi.org/10.82444/warw.33907375",
+        "https://doi.org/10.1109/cvpr.2019.00060",
+        "https://doi.org/10.5281/zenodo.19344276"
+      ]
+    },
+    {
+      "term": "shift operator indexing convolution",
+      "mode": "title",
+      "reason": "N7",
+      "ids": []
+    },
+    {
+      "term": "shift operator indexing convolution",
+      "mode": "fulltext",
+      "reason": "N7",
+      "ids": [
+        "https://doi.org/10.1007/978-3-319-46454-1_29",
+        "https://doi.org/10.1007/978-3-030-01246-5_6",
+        "https://doi.org/10.1007/s13137-019-0123-9",
+        "https://doi.org/10.1007/s00020-016-2319-9",
+        "https://openalex.org/W7220805406",
+        "https://doi.org/10.1109/tip.2019.2937734"
+      ]
+    },
+    {
+      "term": "depthwise pointwise kernel fusion",
+      "mode": "title",
+      "reason": "N7",
+      "ids": []
+    },
+    {
+      "term": "depthwise pointwise kernel fusion",
+      "mode": "fulltext",
+      "reason": "N7",
+      "ids": [
+        "https://doi.org/10.1145/3677333.3678153",
+        "https://doi.org/10.48550/arxiv.1909.01026",
+        "https://doi.org/10.1109/tcyb.2026.3684146",
+        "https://doi.org/10.1109/access.2020.2974242",
+        "https://doi.org/10.1007/s42514-024-00200-3",
+        "https://doi.org/10.1109/ijcnn54540.2023.10191047"
       ]
     }
   ],
@@ -245,87 +564,283 @@
     "P1": {
       "title": "ShiftLUT: Spatial Shift Enhanced Look-Up Tables for Efficient Image Restoration",
       "year": 2026,
-      "link": "https://doi.org/10.1109/cvpr54509.2026.02795"
+      "link": "https://doi.org/10.1109/cvpr54509.2026.02795",
+      "openalex": "https://openalex.org/W7133326175",
+      "facets": [
+        "查表复原",
+        "空间位移"
+      ]
     },
     "P2": {
       "title": "Look-Up Table Compression for Efficient Image Restoration",
       "year": 2024,
-      "link": "https://doi.org/10.1109/cvpr52733.2024.02458"
+      "link": "https://doi.org/10.1109/cvpr52733.2024.02458",
+      "openalex": "https://openalex.org/W4402727433",
+      "facets": [
+        "查表复原"
+      ]
     },
     "P3": {
       "title": "TinyLUT: Tiny Look-Up Table for Efficient Image Restoration at the Edge",
       "year": 2024,
-      "link": "https://doi.org/10.52202/079017-2709"
+      "link": "https://doi.org/10.52202/079017-2709",
+      "openalex": "https://openalex.org/W4415796709",
+      "facets": [
+        "查表复原"
+      ]
     },
-    "P5": {
+    "P4": {
       "title": "Toward DNN of LUTs: Learning Efficient Image Restoration With Multiple Look-Up Tables",
       "year": 2024,
-      "link": "https://doi.org/10.1109/tpami.2024.3401048"
+      "link": "https://doi.org/10.1109/tpami.2024.3401048",
+      "openalex": "https://openalex.org/W4396909911",
+      "facets": [
+        "查表复原"
+      ]
     },
-    "P6": {
-      "title": "AutoLUT: LUT-Based Image Super-Resolution with Automatic Sampling and Adaptive Residual Learning",
-      "year": 2025,
-      "link": "https://doi.org/10.1109/cvpr52734.2025.02154"
-    },
-    "P8": {
-      "title": "IQ-LUT: Interpolated and Quantized LUT for Efficient Image Super-Resolution",
-      "year": 2026,
-      "link": "https://doi.org/10.1109/icassp55912.2026.11461965"
-    },
-    "P9": {
+    "P5": {
       "title": "DILUT: Difference-Indexed Look-Up Tables for Efficient Image Restoration",
       "year": 2026,
-      "link": "https://doi.org/10.48550/arxiv.2612.17971"
+      "link": "https://doi.org/10.48550/arxiv.2612.17971",
+      "openalex": "https://openalex.org/W7251523489",
+      "facets": [
+        "查表复原"
+      ]
     },
-    "P10": {
-      "title": "Lossless Compression of Lookup Tables for Hardware Applications",
-      "year": 2026,
-      "link": "https://doi.org/10.48550/arxiv.2609.36634"
+    "P7": {
+      "title": "Morphological degradation models and their use in document image restoration",
+      "year": 2002,
+      "link": "https://doi.org/10.1109/icip.2001.958986",
+      "openalex": "https://openalex.org/W1585425726",
+      "facets": [
+        "查表复原"
+      ]
     },
-    "P11": {
-      "title": "Compression of Lookup Table for Piecewise Polynomial Function Evaluation",
-      "year": 2014,
-      "link": "https://doi.org/10.1109/dsd.2014.53"
+    "P8": {
+      "title": "EnsIR: An Ensemble Algorithm for Image Restoration via Gaussian Mixture Models",
+      "year": 2024,
+      "link": "https://doi.org/10.52202/079017-4243",
+      "openalex": "https://openalex.org/W4415800706",
+      "facets": [
+        "查表复原"
+      ]
     },
     "P12": {
-      "title": "Fast generation of three-dimensional video holograms by combined use of data compression and lookup table techniques",
-      "year": 2008,
-      "link": "https://doi.org/10.1364/ao.47.005986"
-    },
-    "P13": {
-      "title": "CompressedLUT: An Open Source Tool for Lossless Compression of Lookup Tables for Function Evaluation and Beyond",
+      "title": "Hundred-Kilobyte Lookup Tables for Efficient Single-Image Super-Resolution",
       "year": 2024,
-      "link": "https://doi.org/10.1145/3626202.3637575"
+      "link": "https://doi.org/10.24963/ijcai.2024/95",
+      "openalex": "https://openalex.org/W4401024092",
+      "facets": [
+        "查表复原"
+      ]
     },
     "P14": {
-      "title": "Lossless compression of hyperspectral images using lookup tables",
-      "year": 2006,
-      "link": "https://doi.org/10.1109/lsp.2005.862604"
+      "title": "USR-LUT: A High-Efficient Universal Super Resolution Accelerator with Lookup Table",
+      "year": 2024,
+      "link": "https://doi.org/10.1109/iscas58744.2024.10558295",
+      "openalex": "https://openalex.org/W4400232220",
+      "facets": [
+        "查表复原",
+        "边界与分块"
+      ]
+    },
+    "P15": {
+      "title": "Fusing Depthwise and Pointwise Convolutions for Efficient Inference on GPUs",
+      "year": 2024,
+      "link": "https://doi.org/10.1145/3677333.3678153",
+      "openalex": "https://openalex.org/W4401454756",
+      "facets": [
+        "算子融合"
+      ]
     },
     "P16": {
-      "title": "Purifying Interaction Effects with the Functional ANOVA: An Efficient Algorithm for Recovering Identifiable Additive Models",
+      "title": "PSDNet and DPDNet: Efficient channel expansion, Depthwise-Pointwise-Depthwise Inverted Bottleneck Block",
       "year": 2019,
-      "link": "https://doi.org/10.48550/arxiv.1911.04974"
+      "link": "https://doi.org/10.48550/arxiv.1909.01026",
+      "openalex": "https://openalex.org/W2971980537",
+      "facets": [
+        "算子融合"
+      ]
+    },
+    "P18": {
+      "title": "A High-Performance FPGA-Based Depthwise Separable Convolution Accelerator",
+      "year": 2023,
+      "link": "https://doi.org/10.3390/electronics12071571",
+      "openalex": "https://openalex.org/W4361005285",
+      "facets": [
+        "算子融合"
+      ]
+    },
+    "P19": {
+      "title": "An Implementation of Depthwise Separable Convolution Based on Standard Convolution Architecture",
+      "year": 2025,
+      "link": "https://doi.org/10.1145/3768184.3768272",
+      "openalex": "https://openalex.org/W4416986768",
+      "facets": [
+        "算子融合",
+        "边界与分块"
+      ]
+    },
+    "P21": {
+      "title": "An Improved Convolutional Neural Networks Framework with Flexible Channel Shift",
+      "year": 2024,
+      "link": "https://doi.org/10.1109/acie61839.2024.00027",
+      "openalex": "https://openalex.org/W4394805203",
+      "facets": [
+        "空间位移"
+      ]
     },
     "P23": {
-      "title": "FluxBin: Flexible LUT-based Ultra-low-bit LLM Inference by Algorithm-Kernel Synergy",
-      "year": 2026,
-      "link": "https://doi.org/10.48550/arxiv.2608.15602"
+      "title": "Accelerating Convolutional Processing by Harnessing Channel Shifts in Arrayed Waveguide Gratings",
+      "year": 2024,
+      "link": "https://doi.org/10.1002/lpor.202400435",
+      "openalex": "https://openalex.org/W4401865676",
+      "facets": [
+        "空间位移"
+      ]
     },
-    "P28": {
-      "title": "Unifying Feature-Based Explanations with Functional ANOVA and Cooperative Game Theory",
-      "year": 2025,
-      "link": "https://doi.org/10.48550/arxiv.2412.17152"
+    "P29": {
+      "title": "Exact Tile-Based Segmentation Inference for Images Larger than GPU Memory",
+      "year": 2021,
+      "link": "https://doi.org/10.6028/jres.126.009",
+      "openalex": "https://openalex.org/W3166115647",
+      "facets": [
+        "边界与分块"
+      ]
     },
-    "P40": {
-      "title": "Invertible Bloom Lookup Tables with Less Memory and Randomness",
+    "P32": {
+      "title": "Convolutional Neural Networks Inference Memory Optimization with Receptive Field-Based Input Tiling",
       "year": 2023,
-      "link": "https://doi.org/10.4230/lipics.esa.2024.54"
+      "link": "https://doi.org/10.1561/116.00000015",
+      "openalex": "https://openalex.org/W4317209755",
+      "facets": [
+        "边界与分块"
+      ]
     },
-    "P47": {
-      "title": "Experimental validation of lookup table-based abstraction of motor control for equivalent-circuit electric vehicle simulations",
+    "P33": {
+      "title": "FlatAttention: Dataflow and Fabric Collectives Co-Optimization for Large Attention-Based Model Inference on Tile-Based Accelerators",
       "year": 2026,
-      "link": "https://doi.org/10.1007/s00202-026-03724-9"
+      "link": "https://doi.org/10.48550/arxiv.2604.02110",
+      "openalex": "https://openalex.org/W7148885813",
+      "facets": [
+        "边界与分块"
+      ]
+    },
+    "P34": {
+      "title": "SWITi: Quantifying and Reducing Tiling Artifacts with Sliding Window Inner Tiling",
+      "year": 2026,
+      "link": "https://doi.org/10.48550/arxiv.2607.18990",
+      "openalex": "https://openalex.org/W7170048767",
+      "facets": [
+        "边界与分块"
+      ]
+    },
+    "P35": {
+      "title": "Tiling Artifacts and Trade-Offs of Feature Normalization in the Segmentation of Large Biological Images",
+      "year": 2025,
+      "link": "https://doi.org/10.1109/iccv51701.2025.01218",
+      "openalex": "https://openalex.org/W7160054982",
+      "facets": [
+        "边界与分块"
+      ]
+    },
+    "P36": {
+      "title": "Content-aware Tile Generation using Exterior Boundary Inpainting",
+      "year": 2024,
+      "link": "https://doi.org/10.1145/3687981",
+      "openalex": "https://openalex.org/W4403753950",
+      "facets": [
+        "边界与分块"
+      ]
+    },
+    "P44": {
+      "title": "Level-Zero Tilings by Translates: Relative-Density Rigidity, Gap Thresholds, Unbounded Ratios, and Radial Non-Uniformity",
+      "year": 2026,
+      "link": "https://doi.org/10.5281/zenodo.24788181",
+      "openalex": "https://openalex.org/W7242462390",
+      "facets": [
+        "边界与分块"
+      ]
+    },
+    "P53": {
+      "title": "ShiftLIC: Lightweight Learned Image Compression With Spatial-Channel Shift Operations",
+      "year": 2025,
+      "link": "https://doi.org/10.1109/tcsvt.2025.3556708",
+      "openalex": "https://openalex.org/W4409076599",
+      "facets": [
+        "空间位移"
+      ]
+    },
+    "P63": {
+      "title": "Shift: A Zero FLOP, Zero Parameter Alternative to Spatial Convolutions",
+      "year": 2018,
+      "link": "https://doi.org/10.1109/cvpr.2018.00951",
+      "openalex": "https://openalex.org/W2963844898",
+      "facets": [
+        "空间位移"
+      ]
+    },
+    "P67": {
+      "title": "Spatial Image Enhancement by Filtering: Convolution",
+      "year": 2026,
+      "link": "https://doi.org/10.1002/9781394318599.ch06",
+      "openalex": "https://openalex.org/W7222321536",
+      "facets": [
+        "边界与分块"
+      ]
+    },
+    "P68": {
+      "title": "FLUX: Fast Software-based Communication Overlap On GPUs Through Kernel Fusion",
+      "year": 2024,
+      "link": "https://doi.org/10.48550/arxiv.2406.06858",
+      "openalex": "https://openalex.org/W4399694321",
+      "facets": [
+        "算子融合"
+      ]
+    },
+    "P69": {
+      "title": "OS INSPIRED COMPLETE KERNEL FUSION",
+      "year": 2025,
+      "link": "https://doi.org/10.7298/ybdg-yr88",
+      "openalex": "https://openalex.org/W7148389881",
+      "facets": [
+        "算子融合",
+        "边界与分块"
+      ]
+    },
+    "P73": {
+      "title": "Single-Kernel Fusion for Autoregressive Transformer Decoding via WebGPU Compute Shaders",
+      "year": 2026,
+      "link": "https://doi.org/10.5281/zenodo.19344276",
+      "openalex": "https://openalex.org/W7147468729",
+      "facets": [
+        "算子融合"
+      ]
+    },
+    "P80": {
+      "title": "Reparameterization-Driven Depthwise Separable Large-Kernel Network for Lightweight Salient Object Detection of Strip Steel Surface Defects",
+      "year": 2026,
+      "link": "https://doi.org/10.1109/tcyb.2026.3684146",
+      "openalex": "https://openalex.org/W7155210246",
+      "facets": [
+        "算子融合"
+      ]
+    },
+    "P82": {
+      "title": "Optimizing depthwise separable convolution on DCU",
+      "year": 2024,
+      "link": "https://doi.org/10.1007/s42514-024-00200-3",
+      "openalex": "https://openalex.org/W4405361299",
+      "facets": [
+        "算子融合",
+        "边界与分块"
+      ]
     }
-  }
+  },
+  "controls": [
+    "look-up table image restoration",
+    "depthwise pointwise fusion",
+    "tile-based inference"
+  ],
+  "unique": 82
 }
