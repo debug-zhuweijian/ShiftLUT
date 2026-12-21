@@ -1,846 +1,470 @@
 {
   "date": "2026-12-21",
-  "provider": "OpenAlex",
-  "model_requested": "deepseek-flash",
-  "calls": [
+  "seed": 42,
+  "best": 3,
+  "nodes": [
     {
-      "stage": "draft",
-      "model": "deepseek-flash",
-      "prompt_tokens": 442,
-      "completion_tokens": 172,
-      "status": "accepted"
-    },
-    {
-      "stage": "improve_N2",
-      "model": "deepseek-flash",
-      "prompt_tokens": 1528,
-      "completion_tokens": 68,
-      "status": "accepted"
-    },
-    {
-      "stage": "debug_N4",
-      "model": "deepseek-flash",
-      "prompt_tokens": 1544,
-      "completion_tokens": 71,
-      "status": "accepted"
-    },
-    {
-      "stage": "improve_N1",
-      "model": "deepseek-flash",
-      "prompt_tokens": 1775,
-      "completion_tokens": 69,
-      "status": "accepted"
-    },
-    {
-      "stage": "improve_N6",
-      "model": "deepseek-flash",
-      "prompt_tokens": 2005,
-      "completion_tokens": 60,
-      "status": "accepted"
-    },
-    {
-      "stage": "synthesis",
-      "model": "deepseek-flash",
-      "prompt_tokens": 9715,
-      "completion_tokens": 1066,
-      "status": "accepted"
-    },
-    {
-      "stage": "source_revision",
-      "model": "deepseek-flash",
-      "prompt_tokens": 10953,
-      "completion_tokens": 889,
-      "status": "accepted"
-    },
-    {
-      "stage": "source_revision",
-      "model": "deepseek-flash",
-      "prompt_tokens": 11122,
-      "completion_tokens": 771,
-      "status": "accepted"
-    },
-    {
-      "stage": "source_revision",
-      "model": "deepseek-flash",
-      "prompt_tokens": 11214,
-      "completion_tokens": 910,
-      "status": "accepted"
-    },
-    {
-      "stage": "proofread",
-      "model": "deepseek-flash",
-      "prompt_tokens": 4647,
-      "completion_tokens": 685,
-      "status": "accepted"
-    }
-  ],
-  "tree": [
-    {
-      "id": "N0",
+      "step": 0,
+      "plan": "围绕 ShiftLUT 类查表图像复原，先按给定三条题名线索逐条检索标题，再用联网发现边界/分块与访存时延区分的相关文献线索。",
+      "code": "title('ShiftLUT')\ntitle('TinyLUT')\ntitle('Toward DNN of LUTs')\nweb('ShiftLUT 图像复原 空间位移 复制边界 整数输出 3x3 查表 分块 重复计算')",
       "parent": null,
-      "action": "seed",
-      "goal": "定位目标论文",
-      "queries": [
-        "ShiftLUT"
-      ],
+      "stage": "draft",
       "hits": [
-        "P1"
+        "10.1109/cvpr54509.2026.02795",
+        "10.52202/079017-2709",
+        "10.1109/tpami.2024.3401048"
       ],
-      "new": [
-        "P1"
-      ],
-      "facets": [
-        "查表复原",
-        "空间位移"
-      ],
-      "score": 5
+      "selected": {
+        "10.1109/cvpr54509.2026.02795": "lut",
+        "10.52202/079017-2709": "lut"
+      },
+      "metric": 8,
+      "is_buggy": false
     },
     {
-      "id": "N1",
-      "parent": "N0",
-      "action": "draft",
-      "goal": "寻找已发表的图像复原查表方法及其加速工作，评估 ShiftLUT 的查表结构是否为既有思路的延伸",
-      "queries": [
-        "look-up table image restoration",
-        "image restoration lookup table",
-        "efficient lookup table super-resolution"
-      ],
+      "step": 1,
+      "plan": "本轮对两条给定题名线索各做一次 Crossref 标题连续短语检索，并以联网检索补齐移位边界融合与分块去重算的原始线索，同时计划下一轮抓取 ShiftLUT 笔记/全文以逐条比对边界取值次序、整数输出与行限分块证据。",
+      "code": "title('Shift a zero flop')\ntitle('fusing depthwise and pointwise convolutions')\nweb('ShiftLUT spatial shift enhanced look-up tables image restoration boundary copy pad integer output tiling recomputation')",
+      "parent": null,
+      "stage": "draft",
       "hits": [
-        "P1",
-        "P2",
-        "P3",
-        "P4",
-        "P5",
-        "P7",
-        "P8",
-        "P12",
-        "P14"
+        "10.1109/cvpr.2018.00951",
+        "10.1145/3677333.3678153"
       ],
-      "new": [
-        "P2",
-        "P3",
-        "P4",
-        "P5",
-        "P7",
-        "P8",
-        "P12",
-        "P14"
-      ],
-      "facets": [
-        "查表复原",
-        "边界与分块"
-      ],
-      "score": 8
+      "selected": {
+        "10.1109/cvpr.2018.00951": "shift"
+      },
+      "metric": 7,
+      "is_buggy": false
     },
     {
-      "id": "N2",
-      "parent": "N0",
-      "action": "draft",
-      "goal": "寻找通道位移、空间位移与算子融合的相关工作，判断将位移反推至邻域读取并编译置换是否已有先例",
-      "queries": [
-        "depthwise pointwise fusion",
-        "channel shift convolution",
-        "spatial shift operator"
-      ],
+      "step": 2,
+      "plan": "按两条给定的精确题名线索分别做 Crossref 标题连续短语检索（精确拼接、感受野分块），并联网挖掘 ShiftLUT 原文/笔记中关于复制边界取值次序、整数输出与行限分块去重算的表述，以判断能否反驳新颖性。",
+      "code": "title('exact tile-based segmentation')\ntitle('receptive field-based input tiling')\nweb('ShiftLUT spatial shift enhanced look-up tables image restoration boundary copy order integer output row-limited caching recomputation tiling')\nweb('LUT image restoration shift look-up table boundary padding replication order exact integer output block recomputation memory')",
+      "parent": null,
+      "stage": "draft",
       "hits": [
-        "P15",
-        "P16",
-        "P18",
-        "P19",
-        "P21",
-        "P23"
+        "10.6028/jres.126.009",
+        "10.1561/116.00000015"
       ],
-      "new": [
-        "P15",
-        "P16",
-        "P18",
-        "P19",
-        "P21",
-        "P23"
-      ],
-      "facets": [
-        "空间位移",
-        "算子融合",
-        "边界与分块"
-      ],
-      "score": 10
+      "selected": {
+        "10.1561/116.00000015": "tile"
+      },
+      "metric": 7,
+      "is_buggy": false
     },
     {
-      "id": "N3",
-      "parent": "N0",
-      "action": "draft",
-      "goal": "寻找精确分块推理、边界填充误差与图块推理一致性的证据，区分边界约束机制的新颖性",
-      "queries": [
-        "tile-based inference",
-        "tiled inference boundary artifact",
-        "exact tiled convolution"
-      ],
+      "step": 3,
+      "plan": "按给定两条题名线索各做一次 Crossref 标题连续短语检索，并用联网检索中文期刊《基于分块子图的CNN推理任务划分与存储调度算法》(程然)及片上复用、动态规划、空间分带相关线索，以核验分块存储调度与行带切分的既有工作。",
+      "code": "title('Occam optimal data reuse')\ntitle('depth-first scheduling space')\nweb('基于分块子图的CNN推理任务划分与存储调度算法 程然 中文期刊')\nweb('片上行复用 动态规划 空间分带 CNN 推理 分块 重复计算 存储调度')",
+      "parent": null,
+      "stage": "draft",
       "hits": [
-        "P29",
-        "P32",
-        "P33",
-        "P34",
-        "P35",
-        "P36",
-        "P44"
+        "10.1145/3566052",
+        "10.1109/hpca56546.2023.10071098",
+        "10.19304/j.issn1000-7180.2024.0220"
       ],
-      "new": [
-        "P29",
-        "P32",
-        "P33",
-        "P34",
-        "P35",
-        "P36",
-        "P44"
-      ],
-      "facets": [
-        "边界与分块"
-      ],
-      "score": 6
+      "selected": {
+        "10.1145/3566052": "schedule",
+        "10.19304/j.issn1000-7180.2024.0220": "tile"
+      },
+      "metric": 12,
+      "is_buggy": false
     },
     {
-      "id": "N4",
-      "parent": "N2",
-      "action": "improve",
-      "goal": "寻找将空间位移位移算子融合或反推至邻域读取端、以及深度卷积与逐点卷积融合的既有工作，以质疑位移编译置换机制的新颖性",
-      "queries": [
-        "fused depthwise convolution",
-        "shifted window convolution"
+      "step": 4,
+      "plan": "补查位移地址融合、逐行调度与内存约束动态规划的原始标题，并用联网定向挖掘 ShiftLUT 原文及 LUT 类逐行推理先例，以判断两个问题的新颖性。",
+      "code": "title('row-wise inference scheduling')\ntitle('shift-based address generation')\ntitle('memory-constrained dynamic programming')\nweb('LUT network row-wise inference line buffer limited rows recomputation tile overlap schedule')",
+      "parent": 3,
+      "stage": "improve",
+      "hits": [
+        "10.1109/asap71856.2026.00020",
+        "10.1109/tsc.2025.3577451",
+        "10.1109/etfa68377.2026.11725038",
+        "10.1007/978-3-032-35251-4_21",
+        "10.1109/aicas54282.2022.9869928",
+        "10.1109/infocom59046.2026.11571457",
+        "10.22401/jnus.20.1.20",
+        "10.1109/iccsc66714.2025.11135071"
       ],
-      "hits": [],
-      "new": [],
-      "facets": [],
-      "score": 0
+      "selected": {
+        "10.1109/etfa68377.2026.11725038": "schedule"
+      },
+      "metric": 5,
+      "is_buggy": false
     },
     {
-      "id": "N5",
-      "parent": "N4",
-      "action": "debug",
-      "goal": "寻找把空间位移或置换吸收进卷积读取索引、以及把四路旋转或多方向卷积合成统一核的既有工作，以质疑位移编译与旋转合成机制的新颖性",
-      "queries": [
-        "learned spatial shift",
-        "shift-invariant convolution indexing"
-      ],
+      "step": 5,
+      "plan": "针对最佳节点之后的缺口，定向检索“位移地址融合/逐行 LUT 推断”与“行缓冲重叠重算调度”的原始标题，并用联网线索核实 ShiftLUT 是否处理复制边界次序、整数输出与行限分块去重算。",
+      "code": "title('line buffer lookup table')\ntitle('row-wise lookup network')\ntitle('halo recomputation scheduling')\nweb('ShiftLUT image restoration replication padding order integer output tiled feature buffer rows recomputation delay memory traffic')",
+      "parent": 3,
+      "stage": "improve",
       "hits": [
-        "P53"
+        "10.1109/aicas54282.2022.9869928"
       ],
-      "new": [
-        "P53"
-      ],
-      "facets": [
-        "空间位移"
-      ],
-      "score": 3
+      "selected": {},
+      "metric": 0,
+      "is_buggy": true
     },
     {
-      "id": "N6",
-      "parent": "N1",
-      "action": "improve",
-      "goal": "寻找将空间位移、通道置换或旋转四路等机制吸收进卷积读取索引或统一核的既有工作，以质疑位移编译置换与旋转合成机制的新颖性",
-      "queries": [
-        "spatial shift convolution indexing",
-        "shift kernel fusion indexing"
-      ],
+      "step": 6,
+      "plan": "改换短语与同义词，先抓取 ShiftLUT 官方原文/笔记以核对复制边界次序、整数输出与行限分块去重算的既有披露，同时检索带重叠行缓冲调度与复制填充查表的先例，避免重复上一轮失败调用。",
+      "code": "title('ShiftLUT spatial shift enhanced')\ntitle('line buffer tiling CNN')\ntitle('padding aware lookup table')\nweb('ShiftLUT paper note replication padding integer output tiled feature buffer rows recomputation memory traffic delay')",
+      "parent": 5,
+      "stage": "debug",
       "hits": [
-        "P63",
-        "P67",
-        "P68",
-        "P69",
-        "P73"
+        "10.1109/cvpr54509.2026.02795",
+        "10.1109/icsess.2018.8663795",
+        "10.46298/dmtcs.2282",
+        "10.1145/3543622.3573141",
+        "10.1109/aetcse69203.2026.11504102",
+        "10.1109/asicon58565.2023.10396306",
+        "10.1109/access.2025.3532790",
+        "10.1109/sips50750.2020.9195243",
+        "10.3390/a19121061"
       ],
-      "new": [
-        "P63",
-        "P67",
-        "P68",
-        "P69",
-        "P73"
-      ],
-      "facets": [
-        "空间位移",
-        "算子融合",
-        "边界与分块"
-      ],
-      "score": 10
+      "selected": {},
+      "metric": 0,
+      "is_buggy": true
     },
     {
-      "id": "N7",
-      "parent": "N6",
-      "action": "improve",
-      "goal": "寻找将空间位移直接吸收进卷积读取索引、或深度卷积与逐点卷积融合的既有工作，以质疑把位移编译进索引的新颖性",
-      "queries": [
-        "shift operator indexing convolution",
-        "depthwise pointwise kernel fusion"
-      ],
+      "step": 7,
+      "plan": "避开上一轮已失败的宽泛短语和网页查询，改用更短、同义的连续英文题名片段分头检索行缓冲分块、复制填充查表、移位地址生成与逐行推理文献，并联网定向挖掘 ShiftLUT 原文及 LUT 行缓冲重算先例。",
+      "code": "title('row buffer reuse convolutional')\ntitle('halo recomputation scheduling')\ntitle('replicate padding neural network')\nweb('lookup table super resolution line buffer replication padding integer output row-band recomputation 3x3 LUT shift address')",
+      "parent": 6,
+      "stage": "debug",
       "hits": [
-        "P15",
-        "P16",
-        "P80",
-        "P82"
+        "10.1109/itc-cscc52171.2021.9501490",
+        "10.1109/icassp.1999.757505",
+        "10.21203/rs.3.rs-7853227/v1",
+        "10.1109/icip.2019.8802998",
+        "10.61951/sciencepaperonline.202402.0013",
+        "10.1109/lsp.2024.3374057",
+        "10.3389/fnhum.2022.815163",
+        "10.1109/access.2023.3238315",
+        "10.21123/bsj.2021.18.2(suppl.).0925",
+        "10.1016/j.ifacol.2021.10.292",
+        "10.1007/s13755-022-00196-6",
+        "10.1109/icip.2019.8803537"
       ],
-      "new": [
-        "P80",
-        "P82"
-      ],
-      "facets": [
-        "算子融合",
-        "边界与分块"
-      ],
-      "score": 6
+      "selected": {},
+      "metric": 0,
+      "is_buggy": true
     }
   ],
-  "searches": [
+  "queries": [
     {
+      "op": "title",
       "term": "ShiftLUT",
-      "mode": "title",
-      "reason": "N0",
-      "ids": [
-        "https://doi.org/10.1109/cvpr54509.2026.02795"
+      "hits": [
+        "10.1109/cvpr54509.2026.02795"
       ]
     },
     {
-      "term": "look-up table image restoration",
-      "mode": "title",
-      "reason": "N1",
-      "ids": [
-        "https://doi.org/10.1109/cvpr52733.2024.02458",
-        "https://doi.org/10.52202/079017-2709",
-        "https://doi.org/10.1109/tpami.2024.3401048",
-        "https://doi.org/10.48550/arxiv.2612.17971",
-        "https://doi.org/10.1109/cvpr54509.2026.02795"
+      "op": "title",
+      "term": "TinyLUT",
+      "hits": [
+        "10.52202/079017-2709"
       ]
     },
     {
-      "term": "image restoration lookup table",
-      "mode": "title",
-      "reason": "N1",
-      "ids": []
-    },
-    {
-      "term": "image restoration lookup table",
-      "mode": "fulltext",
-      "reason": "N1",
-      "ids": [
-        "https://doi.org/10.52202/068431-2218",
-        "https://doi.org/10.1109/icip.2001.958986",
-        "https://doi.org/10.52202/079017-4243",
-        "https://doi.org/10.1007/978-3-031-19790-1_19",
-        "https://doi.org/10.1007/978-3-032-37556-8_21",
-        "https://doi.org/10.1007/978-3-031-72967-6_6"
+      "op": "title",
+      "term": "Toward DNN of LUTs",
+      "hits": [
+        "10.1109/tpami.2024.3401048"
       ]
     },
     {
-      "term": "efficient lookup table super-resolution",
-      "mode": "title",
-      "reason": "N1",
-      "ids": [
-        "https://doi.org/10.1007/978-3-031-19790-1_19",
-        "https://doi.org/10.24963/ijcai.2024/95",
-        "https://doi.org/10.1007/s11263-025-02516-1",
-        "https://doi.org/10.1109/iscas58744.2024.10558295"
+      "op": "web",
+      "term": "ShiftLUT 图像复原 空间位移 复制边界 整数输出 3x3 查表 分块 重复计算",
+      "hits": [],
+      "result_count": 6
+    },
+    {
+      "op": "title",
+      "term": "Shift a zero flop",
+      "hits": [
+        "10.1109/cvpr.2018.00951"
       ]
     },
     {
-      "term": "depthwise pointwise fusion",
-      "mode": "title",
-      "reason": "N2",
-      "ids": []
-    },
-    {
-      "term": "depthwise pointwise fusion",
-      "mode": "fulltext",
-      "reason": "N2",
-      "ids": [
-        "https://doi.org/10.1145/3677333.3678153",
-        "https://doi.org/10.48550/arxiv.1909.01026",
-        "https://doi.org/10.1007/s11227-026-08526-1",
-        "https://doi.org/10.3390/electronics12071571",
-        "https://doi.org/10.1145/3768184.3768272",
-        "https://doi.org/10.1109/ijcnn54540.2023.10191047"
+      "op": "title",
+      "term": "fusing depthwise and pointwise convolutions",
+      "hits": [
+        "10.1145/3677333.3678153"
       ]
     },
     {
-      "term": "channel shift convolution",
-      "mode": "title",
-      "reason": "N2",
-      "ids": [
-        "https://doi.org/10.1109/acie61839.2024.00027",
-        "https://doi.org/10.3390/math12203279",
-        "https://doi.org/10.1002/lpor.202400435",
-        "https://doi.org/10.1109/jetcas.2022.3173649",
-        "https://doi.org/10.1016/j.displa.2025.102983",
-        "https://doi.org/10.1109/milcom.1999.822693"
+      "op": "web",
+      "term": "ShiftLUT spatial shift enhanced look-up tables image restoration boundary copy pad integer output tiling recomputation",
+      "hits": [],
+      "result_count": 6
+    },
+    {
+      "op": "title",
+      "term": "exact tile-based segmentation",
+      "hits": [
+        "10.6028/jres.126.009"
       ]
     },
     {
-      "term": "spatial shift operator",
-      "mode": "title",
-      "reason": "N2",
-      "ids": [
-        "https://doi.org/10.5281/zenodo.21814828"
+      "op": "title",
+      "term": "receptive field-based input tiling",
+      "hits": [
+        "10.1561/116.00000015"
       ]
     },
     {
-      "term": "tile-based inference",
-      "mode": "title",
-      "reason": "N3",
-      "ids": [
-        "https://openalex.org/W7239468029",
-        "https://doi.org/10.6028/jres.126.009",
-        "https://doi.org/10.23919/date69613.2026.11539392",
-        "https://doi.org/10.1109/icicr69256.2026.00013",
-        "https://doi.org/10.1561/116.00000015",
-        "https://doi.org/10.48550/arxiv.2604.02110"
+      "op": "web",
+      "term": "ShiftLUT spatial shift enhanced look-up tables image restoration boundary copy order integer output row-limited caching recomputation tiling",
+      "hits": [],
+      "result_count": 6
+    },
+    {
+      "op": "web",
+      "term": "LUT image restoration shift look-up table boundary padding replication order exact integer output block recomputation memory",
+      "hits": [],
+      "result_count": 6
+    },
+    {
+      "op": "title",
+      "term": "Occam optimal data reuse",
+      "hits": [
+        "10.1145/3566052"
       ]
     },
     {
-      "term": "tiled inference boundary artifact",
-      "mode": "title",
-      "reason": "N3",
-      "ids": []
-    },
-    {
-      "term": "tiled inference boundary artifact",
-      "mode": "fulltext",
-      "reason": "N3",
-      "ids": [
-        "https://doi.org/10.48550/arxiv.2607.18990",
-        "https://doi.org/10.1109/iccv51701.2025.01218",
-        "https://doi.org/10.1145/3687981",
-        "https://doi.org/10.3390/systems14050508",
-        "https://doi.org/10.1145/3550469.3555403",
-        "https://doi.org/10.5281/zenodo.24432868"
+      "op": "title",
+      "term": "depth-first scheduling space",
+      "hits": [
+        "10.1109/hpca56546.2023.10071098"
       ]
     },
     {
-      "term": "exact tiled convolution",
-      "mode": "title",
-      "reason": "N3",
-      "ids": []
+      "op": "web",
+      "term": "基于分块子图的CNN推理任务划分与存储调度算法 程然 中文期刊",
+      "hits": [
+        "10.19304/j.issn1000-7180.2024.0220"
+      ],
+      "result_count": 6
     },
     {
-      "term": "exact tiled convolution",
-      "mode": "fulltext",
-      "reason": "N3",
-      "ids": [
-        "https://doi.org/10.6028/jres.126.009",
-        "https://doi.org/10.1007/bf01212412",
-        "https://doi.org/10.21203/rs.3.rs-11858209/v1",
-        "https://doi.org/10.23919/date56975.2023.10136985",
-        "https://doi.org/10.1109/access.2021.3069906",
-        "https://doi.org/10.5281/zenodo.24788181"
+      "op": "web",
+      "term": "片上行复用 动态规划 空间分带 CNN 推理 分块 重复计算 存储调度",
+      "hits": [],
+      "result_count": 6
+    },
+    {
+      "op": "title",
+      "term": "row-wise inference scheduling",
+      "hits": [
+        "10.1109/asap71856.2026.00020",
+        "10.1109/tsc.2025.3577451",
+        "10.1109/etfa68377.2026.11725038",
+        "10.1007/978-3-032-35251-4_21",
+        "10.1109/aicas54282.2022.9869928",
+        "10.1109/infocom59046.2026.11571457"
       ]
     },
     {
-      "term": "fused depthwise convolution",
-      "mode": "title",
-      "reason": "N4",
-      "ids": [
-        "https://doi.org/10.1016/j.eswa.2025.126596",
-        "https://doi.org/10.3390/jmse9070753",
-        "https://doi.org/10.23919/ccc58697.2023.10240650"
+      "op": "title",
+      "term": "shift-based address generation",
+      "hits": [
+        "10.22401/jnus.20.1.20",
+        "10.1109/iccsc66714.2025.11135071"
       ]
     },
     {
-      "term": "shifted window convolution",
-      "mode": "title",
-      "reason": "N4",
-      "ids": [
-        "https://doi.org/10.1364/oe.19.014671",
-        "https://doi.org/10.1109/jetcas.2022.3173649",
-        "https://doi.org/10.7507/1001-5515.202504039",
-        "https://doi.org/10.1109/idciot64235.2025.10915085",
-        "https://doi.org/10.1364/ao.619890",
-        "https://doi.org/10.1109/jsen.2024.3423795"
+      "op": "title",
+      "term": "memory-constrained dynamic programming",
+      "hits": []
+    },
+    {
+      "op": "web",
+      "term": "LUT network row-wise inference line buffer limited rows recomputation tile overlap schedule",
+      "hits": [],
+      "result_count": 6
+    },
+    {
+      "op": "title",
+      "term": "line buffer lookup table",
+      "hits": []
+    },
+    {
+      "op": "title",
+      "term": "row-wise lookup network",
+      "hits": [
+        "10.1109/aicas54282.2022.9869928"
       ]
     },
     {
-      "term": "learned spatial shift",
-      "mode": "title",
-      "reason": "N5",
-      "ids": [
-        "https://doi.org/10.1109/tcsvt.2025.3556708",
-        "https://doi.org/10.1006/appe.1997.0132",
-        "https://doi.org/10.31223/x53h3n",
-        "https://doi.org/10.5281/zenodo.24536567"
+      "op": "title",
+      "term": "halo recomputation scheduling",
+      "hits": []
+    },
+    {
+      "op": "web",
+      "term": "ShiftLUT image restoration replication padding order integer output tiled feature buffer rows recomputation delay memory traffic",
+      "hits": [],
+      "result_count": 6
+    },
+    {
+      "op": "title",
+      "term": "ShiftLUT spatial shift enhanced",
+      "hits": [
+        "10.1109/cvpr54509.2026.02795"
       ]
     },
     {
-      "term": "shift-invariant convolution indexing",
-      "mode": "title",
-      "reason": "N5",
-      "ids": []
-    },
-    {
-      "term": "shift-invariant convolution indexing",
-      "mode": "fulltext",
-      "reason": "N5",
-      "ids": [
-        "https://doi.org/10.1109/cvpr46437.2021.00377",
-        "https://doi.org/10.1093/mnras/stv632",
-        "https://doi.org/10.52202/068431-2591",
-        "https://doi.org/10.1109/icpr.2016.7899932",
-        "https://doi.org/10.1109/phm-xian66756.2025.11427641",
-        "https://doi.org/10.1109/tip.2017.2765830"
+      "op": "title",
+      "term": "line buffer tiling CNN",
+      "hits": [
+        "10.1109/icsess.2018.8663795",
+        "10.46298/dmtcs.2282",
+        "10.1145/3543622.3573141",
+        "10.1109/aetcse69203.2026.11504102",
+        "10.1109/asicon58565.2023.10396306",
+        "10.1109/access.2025.3532790",
+        "10.1109/sips50750.2020.9195243",
+        "10.3390/a19121061"
       ]
     },
     {
-      "term": "spatial shift convolution indexing",
-      "mode": "title",
-      "reason": "N6",
-      "ids": []
+      "op": "title",
+      "term": "padding aware lookup table",
+      "hits": []
     },
     {
-      "term": "spatial shift convolution indexing",
-      "mode": "fulltext",
-      "reason": "N6",
-      "ids": [
-        "https://doi.org/10.1109/cvpr.2018.00951",
-        "https://doi.org/10.1109/iccv.2019.00353",
-        "https://doi.org/10.1007/s10489-020-01698-0",
-        "https://doi.org/10.1109/jstsp.2017.2726981",
-        "https://doi.org/10.1109/cvpr46437.2021.00377",
-        "https://doi.org/10.1002/9781394318599.ch06"
+      "op": "web",
+      "term": "ShiftLUT paper note replication padding integer output tiled feature buffer rows recomputation memory traffic delay",
+      "hits": [],
+      "result_count": 6
+    },
+    {
+      "op": "title",
+      "term": "row buffer reuse convolutional",
+      "hits": [
+        "10.1109/itc-cscc52171.2021.9501490",
+        "10.1109/icassp.1999.757505",
+        "10.21203/rs.3.rs-7853227/v1",
+        "10.1109/icip.2019.8802998"
       ]
     },
     {
-      "term": "shift kernel fusion indexing",
-      "mode": "title",
-      "reason": "N6",
-      "ids": []
+      "op": "title",
+      "term": "halo recomputation scheduling",
+      "hits": []
     },
     {
-      "term": "shift kernel fusion indexing",
-      "mode": "fulltext",
-      "reason": "N6",
-      "ids": [
-        "https://doi.org/10.48550/arxiv.2406.06858",
-        "https://doi.org/10.7298/ybdg-yr88",
-        "https://doi.org/10.5753/sblp.2026.28579",
-        "https://doi.org/10.82444/warw.33907375",
-        "https://doi.org/10.1109/cvpr.2019.00060",
-        "https://doi.org/10.5281/zenodo.19344276"
+      "op": "title",
+      "term": "replicate padding neural network",
+      "hits": [
+        "10.61951/sciencepaperonline.202402.0013",
+        "10.1109/lsp.2024.3374057",
+        "10.3389/fnhum.2022.815163",
+        "10.1109/access.2023.3238315",
+        "10.21123/bsj.2021.18.2(suppl.).0925",
+        "10.1016/j.ifacol.2021.10.292",
+        "10.1007/s13755-022-00196-6",
+        "10.1109/icip.2019.8803537"
       ]
     },
     {
-      "term": "shift operator indexing convolution",
-      "mode": "title",
-      "reason": "N7",
-      "ids": []
-    },
-    {
-      "term": "shift operator indexing convolution",
-      "mode": "fulltext",
-      "reason": "N7",
-      "ids": [
-        "https://doi.org/10.1007/978-3-319-46454-1_29",
-        "https://doi.org/10.1007/978-3-030-01246-5_6",
-        "https://doi.org/10.1007/s13137-019-0123-9",
-        "https://doi.org/10.1007/s00020-016-2319-9",
-        "https://openalex.org/W7220805406",
-        "https://doi.org/10.1109/tip.2019.2937734"
-      ]
-    },
-    {
-      "term": "depthwise pointwise kernel fusion",
-      "mode": "title",
-      "reason": "N7",
-      "ids": []
-    },
-    {
-      "term": "depthwise pointwise kernel fusion",
-      "mode": "fulltext",
-      "reason": "N7",
-      "ids": [
-        "https://doi.org/10.1145/3677333.3678153",
-        "https://doi.org/10.48550/arxiv.1909.01026",
-        "https://doi.org/10.1109/tcyb.2026.3684146",
-        "https://doi.org/10.1109/access.2020.2974242",
-        "https://doi.org/10.1007/s42514-024-00200-3",
-        "https://doi.org/10.1109/ijcnn54540.2023.10191047"
-      ]
+      "op": "web",
+      "term": "lookup table super resolution line buffer replication padding integer output row-band recomputation 3x3 LUT shift address",
+      "hits": [],
+      "result_count": 6
     }
   ],
   "sources": {
     "P1": {
-      "title": "ShiftLUT: Spatial Shift Enhanced Look-Up Tables for Efficient Image Restoration",
-      "year": 2026,
-      "link": "https://doi.org/10.1109/cvpr54509.2026.02795",
-      "openalex": "https://openalex.org/W7133326175",
-      "facets": [
-        "查表复原",
-        "空间位移"
-      ]
+      "title": "Occam: Optimal Data Reuse for Convolutional Neural Networks",
+      "author": "A. Gondimalla, J. Liu, M. Thottethodi, et al.",
+      "venue": "ACM Transactions on Architecture and Code Optimization, 2023, 20(1): 1–25",
+      "link": "https://doi.org/10.1145/3566052",
+      "doi": "10.1145/3566052",
+      "role": "topic",
+      "read": {
+        "pdf": "https://arxiv.org/pdf/2106.14138",
+        "fetch": "https://arxiv.org/abs/2106.14138"
+      }
     },
     "P2": {
-      "title": "Look-Up Table Compression for Efficient Image Restoration",
-      "year": 2024,
-      "link": "https://doi.org/10.1109/cvpr52733.2024.02458",
-      "openalex": "https://openalex.org/W4402727433",
-      "facets": [
-        "查表复原"
-      ]
+      "title": "基于分块子图的CNN推理任务划分与存储调度算法",
+      "author": "程然, 王君鹏, 葛梦柯, 陈松.",
+      "venue": "微电子学与计算机, 2025, 42(7): 21–29",
+      "link": "https://mc.spacejournal.cn/article/doi/10.19304/J.ISSN1000-7180.2024.0220?viewType=HTML",
+      "doi": "10.19304/j.issn1000-7180.2024.0220",
+      "role": "topic",
+      "read": {
+        "search": "https://xjxwxjs.spacejournal.cn/en/article/pdf/preview/10.19304/J.ISSN1000-7180.2024.0220.pdf"
+      }
     },
     "P3": {
-      "title": "TinyLUT: Tiny Look-Up Table for Efficient Image Restoration at the Edge",
-      "year": 2024,
-      "link": "https://doi.org/10.52202/079017-2709",
-      "openalex": "https://openalex.org/W4415796709",
-      "facets": [
-        "查表复原"
-      ]
+      "title": "ShiftLUT: Spatial Shift Enhanced Look-Up Tables for Efficient Image Restoration",
+      "author": "X. Zeng, Y. Yu, S. Xiong, et al.",
+      "venue": "CVPR, 2026, 29959–29968",
+      "link": "https://doi.org/10.1109/cvpr54509.2026.02795",
+      "doi": "10.1109/cvpr54509.2026.02795",
+      "role": "topic",
+      "read": {
+        "fetch": "https://openaccess.thecvf.com/content/CVPR2026/html/Zeng_ShiftLUT_Spatial_Shift_Enhanced_Look-Up_Tables_for_Efficient_Image_Restoration_CVPR_2026_paper.html"
+      }
     },
     "P4": {
-      "title": "Toward DNN of LUTs: Learning Efficient Image Restoration With Multiple Look-Up Tables",
-      "year": 2024,
-      "link": "https://doi.org/10.1109/tpami.2024.3401048",
-      "openalex": "https://openalex.org/W4396909911",
-      "facets": [
-        "查表复原"
-      ]
+      "title": "TinyLUT: Tiny Look-Up Table for Efficient Image Restoration at the Edge",
+      "author": "H. Li, J. Guan, R. Lai, et al.",
+      "venue": "NeurIPS, 2024, 37: 85340–85359",
+      "link": "https://doi.org/10.52202/079017-2709",
+      "doi": "10.52202/079017-2709",
+      "role": "topic",
+      "read": {
+        "fetch": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/9b01c4a7d3fc49875dad3c13848bcd9e-Abstract-Conference.html"
+      }
     },
     "P5": {
-      "title": "DILUT: Difference-Indexed Look-Up Tables for Efficient Image Restoration",
-      "year": 2026,
-      "link": "https://doi.org/10.48550/arxiv.2612.17971",
-      "openalex": "https://openalex.org/W7251523489",
-      "facets": [
-        "查表复原"
-      ]
+      "title": "Shift: A Zero FLOP, Zero Parameter Alternative to Spatial Convolutions",
+      "author": "B. Wu, A. Wan, X. Yue, et al.",
+      "venue": "CVPR, 2018, 9127–9135",
+      "link": "https://doi.org/10.1109/cvpr.2018.00951",
+      "doi": "10.1109/cvpr.2018.00951",
+      "role": "topic",
+      "read": {
+        "pdf": "https://openaccess.thecvf.com/content_cvpr_2018/papers/Wu_Shift_A_Zero_CVPR_2018_paper.pdf"
+      }
+    },
+    "P6": {
+      "title": "Convolutional Neural Networks Inference Memory Optimization with Receptive Field-Based Input Tiling",
+      "author": "W. Zhuang, T. Hascoet, X. Chen, et al.",
+      "venue": "APSIPA Trans. Signal Inf. Process., 2023, 12: e3",
+      "link": "https://doi.org/10.1561/116.00000015",
+      "doi": "10.1561/116.00000015",
+      "role": "topic",
+      "read": {
+        "fetch": "https://da.lib.kobe-u.ac.jp/da/kernel/0100483334/"
+      }
     },
     "P7": {
-      "title": "Morphological degradation models and their use in document image restoration",
-      "year": 2002,
-      "link": "https://doi.org/10.1109/icip.2001.958986",
-      "openalex": "https://openalex.org/W1585425726",
-      "facets": [
-        "查表复原"
-      ]
+      "title": "Fusing Depthwise and Pointwise Convolutions for Efficient Inference on GPUs",
+      "author": "F. Qararyah, M. W. Azhar, M. A. Maleki, et al.",
+      "venue": "ICPP Workshops, 2024, 58–67",
+      "link": "https://doi.org/10.1145/3677333.3678153",
+      "doi": "10.1145/3677333.3678153",
+      "role": "background",
+      "read": {
+        "fetch": "https://arxiv.org/abs/2404.19331"
+      }
     },
     "P8": {
-      "title": "EnsIR: An Ensemble Algorithm for Image Restoration via Gaussian Mixture Models",
-      "year": 2024,
-      "link": "https://doi.org/10.52202/079017-4243",
-      "openalex": "https://openalex.org/W4415800706",
-      "facets": [
-        "查表复原"
-      ]
-    },
-    "P12": {
-      "title": "Hundred-Kilobyte Lookup Tables for Efficient Single-Image Super-Resolution",
-      "year": 2024,
-      "link": "https://doi.org/10.24963/ijcai.2024/95",
-      "openalex": "https://openalex.org/W4401024092",
-      "facets": [
-        "查表复原"
-      ]
-    },
-    "P14": {
-      "title": "USR-LUT: A High-Efficient Universal Super Resolution Accelerator with Lookup Table",
-      "year": 2024,
-      "link": "https://doi.org/10.1109/iscas58744.2024.10558295",
-      "openalex": "https://openalex.org/W4400232220",
-      "facets": [
-        "查表复原",
-        "边界与分块"
-      ]
-    },
-    "P15": {
-      "title": "Fusing Depthwise and Pointwise Convolutions for Efficient Inference on GPUs",
-      "year": 2024,
-      "link": "https://doi.org/10.1145/3677333.3678153",
-      "openalex": "https://openalex.org/W4401454756",
-      "facets": [
-        "算子融合"
-      ]
-    },
-    "P16": {
-      "title": "PSDNet and DPDNet: Efficient channel expansion, Depthwise-Pointwise-Depthwise Inverted Bottleneck Block",
-      "year": 2019,
-      "link": "https://doi.org/10.48550/arxiv.1909.01026",
-      "openalex": "https://openalex.org/W2971980537",
-      "facets": [
-        "算子融合"
-      ]
-    },
-    "P18": {
-      "title": "A High-Performance FPGA-Based Depthwise Separable Convolution Accelerator",
-      "year": 2023,
-      "link": "https://doi.org/10.3390/electronics12071571",
-      "openalex": "https://openalex.org/W4361005285",
-      "facets": [
-        "算子融合"
-      ]
-    },
-    "P19": {
-      "title": "An Implementation of Depthwise Separable Convolution Based on Standard Convolution Architecture",
-      "year": 2025,
-      "link": "https://doi.org/10.1145/3768184.3768272",
-      "openalex": "https://openalex.org/W4416986768",
-      "facets": [
-        "算子融合",
-        "边界与分块"
-      ]
-    },
-    "P21": {
-      "title": "An Improved Convolutional Neural Networks Framework with Flexible Channel Shift",
-      "year": 2024,
-      "link": "https://doi.org/10.1109/acie61839.2024.00027",
-      "openalex": "https://openalex.org/W4394805203",
-      "facets": [
-        "空间位移"
-      ]
-    },
-    "P23": {
-      "title": "Accelerating Convolutional Processing by Harnessing Channel Shifts in Arrayed Waveguide Gratings",
-      "year": 2024,
-      "link": "https://doi.org/10.1002/lpor.202400435",
-      "openalex": "https://openalex.org/W4401865676",
-      "facets": [
-        "空间位移"
-      ]
-    },
-    "P29": {
       "title": "Exact Tile-Based Segmentation Inference for Images Larger than GPU Memory",
-      "year": 2021,
+      "author": "M. Majurski, P. Bajcsy.",
+      "venue": "J. Res. Natl. Inst. Stand. Technol., 2021, 126: 126009",
       "link": "https://doi.org/10.6028/jres.126.009",
-      "openalex": "https://openalex.org/W3166115647",
-      "facets": [
-        "边界与分块"
-      ]
-    },
-    "P32": {
-      "title": "Convolutional Neural Networks Inference Memory Optimization with Receptive Field-Based Input Tiling",
-      "year": 2023,
-      "link": "https://doi.org/10.1561/116.00000015",
-      "openalex": "https://openalex.org/W4317209755",
-      "facets": [
-        "边界与分块"
-      ]
-    },
-    "P33": {
-      "title": "FlatAttention: Dataflow and Fabric Collectives Co-Optimization for Large Attention-Based Model Inference on Tile-Based Accelerators",
-      "year": 2026,
-      "link": "https://doi.org/10.48550/arxiv.2604.02110",
-      "openalex": "https://openalex.org/W7148885813",
-      "facets": [
-        "边界与分块"
-      ]
-    },
-    "P34": {
-      "title": "SWITi: Quantifying and Reducing Tiling Artifacts with Sliding Window Inner Tiling",
-      "year": 2026,
-      "link": "https://doi.org/10.48550/arxiv.2607.18990",
-      "openalex": "https://openalex.org/W7170048767",
-      "facets": [
-        "边界与分块"
-      ]
-    },
-    "P35": {
-      "title": "Tiling Artifacts and Trade-Offs of Feature Normalization in the Segmentation of Large Biological Images",
-      "year": 2025,
-      "link": "https://doi.org/10.1109/iccv51701.2025.01218",
-      "openalex": "https://openalex.org/W7160054982",
-      "facets": [
-        "边界与分块"
-      ]
-    },
-    "P36": {
-      "title": "Content-aware Tile Generation using Exterior Boundary Inpainting",
-      "year": 2024,
-      "link": "https://doi.org/10.1145/3687981",
-      "openalex": "https://openalex.org/W4403753950",
-      "facets": [
-        "边界与分块"
-      ]
-    },
-    "P44": {
-      "title": "Level-Zero Tilings by Translates: Relative-Density Rigidity, Gap Thresholds, Unbounded Ratios, and Radial Non-Uniformity",
-      "year": 2026,
-      "link": "https://doi.org/10.5281/zenodo.24788181",
-      "openalex": "https://openalex.org/W7242462390",
-      "facets": [
-        "边界与分块"
-      ]
-    },
-    "P53": {
-      "title": "ShiftLIC: Lightweight Learned Image Compression With Spatial-Channel Shift Operations",
-      "year": 2025,
-      "link": "https://doi.org/10.1109/tcsvt.2025.3556708",
-      "openalex": "https://openalex.org/W4409076599",
-      "facets": [
-        "空间位移"
-      ]
-    },
-    "P63": {
-      "title": "Shift: A Zero FLOP, Zero Parameter Alternative to Spatial Convolutions",
-      "year": 2018,
-      "link": "https://doi.org/10.1109/cvpr.2018.00951",
-      "openalex": "https://openalex.org/W2963844898",
-      "facets": [
-        "空间位移"
-      ]
-    },
-    "P67": {
-      "title": "Spatial Image Enhancement by Filtering: Convolution",
-      "year": 2026,
-      "link": "https://doi.org/10.1002/9781394318599.ch06",
-      "openalex": "https://openalex.org/W7222321536",
-      "facets": [
-        "边界与分块"
-      ]
-    },
-    "P68": {
-      "title": "FLUX: Fast Software-based Communication Overlap On GPUs Through Kernel Fusion",
-      "year": 2024,
-      "link": "https://doi.org/10.48550/arxiv.2406.06858",
-      "openalex": "https://openalex.org/W4399694321",
-      "facets": [
-        "算子融合"
-      ]
-    },
-    "P69": {
-      "title": "OS INSPIRED COMPLETE KERNEL FUSION",
-      "year": 2025,
-      "link": "https://doi.org/10.7298/ybdg-yr88",
-      "openalex": "https://openalex.org/W7148389881",
-      "facets": [
-        "算子融合",
-        "边界与分块"
-      ]
-    },
-    "P73": {
-      "title": "Single-Kernel Fusion for Autoregressive Transformer Decoding via WebGPU Compute Shaders",
-      "year": 2026,
-      "link": "https://doi.org/10.5281/zenodo.19344276",
-      "openalex": "https://openalex.org/W7147468729",
-      "facets": [
-        "算子融合"
-      ]
-    },
-    "P80": {
-      "title": "Reparameterization-Driven Depthwise Separable Large-Kernel Network for Lightweight Salient Object Detection of Strip Steel Surface Defects",
-      "year": 2026,
-      "link": "https://doi.org/10.1109/tcyb.2026.3684146",
-      "openalex": "https://openalex.org/W7155210246",
-      "facets": [
-        "算子融合"
-      ]
-    },
-    "P82": {
-      "title": "Optimizing depthwise separable convolution on DCU",
-      "year": 2024,
-      "link": "https://doi.org/10.1007/s42514-024-00200-3",
-      "openalex": "https://openalex.org/W4405361299",
-      "facets": [
-        "算子融合",
-        "边界与分块"
-      ]
+      "doi": "10.6028/jres.126.009",
+      "role": "background",
+      "read": {
+        "pdf": "https://nvlpubs.nist.gov/nistpubs/jres/126/jres.126.009.pdf"
+      }
     }
-  },
-  "controls": [
-    "look-up table image restoration",
-    "depthwise pointwise fusion",
-    "tile-based inference"
-  ],
-  "unique": 82
+  }
 }
