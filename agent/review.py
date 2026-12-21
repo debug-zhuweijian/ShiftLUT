@@ -144,12 +144,14 @@ def render(answer, sources):
             "",
             answer["contrast"],
             "",
-            "| [报告](report.md) | 研究问题 | 本项目的做法 | 对照与指标 |",
-            "|---|---|---|---|",
+            "| 研究问题 | 本项目的做法 | 对照与指标 |",
+            "|---|---|---|",
         ]
     )
+    anchors = ("61融合查表时的边界处理", "62按位移方向反推行带范围")
     for j, row in enumerate(answer["comparison"], 1):
-        lines.append(f"| §6.{j} | {row['question']} | {row['method']} | {row['test']} |")
+        link = f"[报告 §6.{j}](report.md#{anchors[j - 1]})"
+        lines.append(f"| {link}　{row['question']} | {row['method']} | {row['test']} |")
     lines.extend(["", "## 参考文献", ""])
     for d, num in used.items():
         w = sources[d]
