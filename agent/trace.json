@@ -1,0 +1,331 @@
+{
+  "date": "2026-12-21",
+  "model_requested": "deepseek-flash",
+  "calls": [
+    {
+      "stage": "search_1",
+      "model": "deepseek-flash",
+      "prompt_tokens": 4278,
+      "completion_tokens": 175,
+      "status": "accepted"
+    },
+    {
+      "stage": "search_2",
+      "model": "deepseek-flash",
+      "prompt_tokens": 4907,
+      "completion_tokens": 198,
+      "status": "accepted"
+    },
+    {
+      "stage": "synthesis",
+      "model": "deepseek-flash",
+      "prompt_tokens": 5563,
+      "completion_tokens": 685,
+      "status": "accepted"
+    }
+  ],
+  "rounds": [
+    {
+      "gap": "最接近的是加性模型可辨识性/函数ANOVA（P16）与无损LUT分解压缩（P10、P13、P11）。前者指出主效应与交互效应可在不影响预测下自由转移，即存在等价类；后者已对任意查表数组做分解、自相似与多级无损压缩。尚未见证据表明有工作针对ShiftLUT式多一维子表插值求和的聚合结构，利用“只保留首节点和+节点差分/预测+聚合后取整前加回”的特定等价类编码，并配合Q6逐地址校验与分页选择来保证相对已发布模型逐输出一致。",
+      "queries": [
+        "additive model identifiability equivalence class encoding",
+        "lossless LUT compression additive decomposition",
+        "functional ANOVA pure interaction effects compression"
+      ]
+    },
+    {
+      "gap": "最接近的是P16（功能性ANOVA可辨识分解，讲加性模型主效应与交互效应可在不改变预测的情况下转移，即等价类）与P10/P13（CompressedLUT 无损表压缩，用分解、自相似与多级编码，可视为表本身差分/分解压缩的先例）。P9的DI只在索引侧做差分寻址，未做存储侧等价类编码；P2/P3/P8属采样或量化有损压缩。尚缺证据：是否有工作把加性可辨识性/等价类代表直接用于LUT部署包的无损编码，即固定输出聚合后仅存首节点和并差分节点、在取整前加回，从而保证逐点等价且不改查询地址与插值。",
+      "queries": [
+        "identifiable additive decomposition lossless table encoding",
+        "canonical additive representation lookup table compression",
+        "main effect interaction equivalence lookup table storage"
+      ]
+    }
+  ],
+  "unique": 51,
+  "searches": [
+    {
+      "term": "ShiftLUT",
+      "mode": "title",
+      "reason": "seed",
+      "ids": [
+        "https://doi.org/10.1109/cvpr54509.2026.02795"
+      ]
+    },
+    {
+      "term": "look up table compression for efficient image restoration",
+      "mode": "title",
+      "reason": "seed",
+      "ids": [
+        "https://doi.org/10.1109/cvpr52733.2024.02458"
+      ]
+    },
+    {
+      "term": "TinyLUT",
+      "mode": "title",
+      "reason": "seed",
+      "ids": [
+        "https://doi.org/10.52202/079017-2709"
+      ]
+    },
+    {
+      "term": "MuLUT cooperating multiple",
+      "mode": "title",
+      "reason": "seed",
+      "ids": [
+        "https://doi.org/10.1007/978-3-031-19797-0_14"
+      ]
+    },
+    {
+      "term": "MuLUT cooperating multiple",
+      "mode": "fulltext",
+      "reason": "seed",
+      "ids": [
+        "https://doi.org/10.1007/978-3-031-19797-0_14",
+        "https://doi.org/10.1109/tpami.2024.3401048",
+        "https://doi.org/10.1109/cvpr52734.2025.02154",
+        "https://doi.org/10.52202/079017-2709",
+        "https://doi.org/10.1007/s11263-023-01843-5",
+        "https://doi.org/10.1109/icassp55912.2026.11461965"
+      ]
+    },
+    {
+      "term": "AutoLUT LUT super resolution",
+      "mode": "title",
+      "reason": "seed",
+      "ids": [
+        "https://doi.org/10.1109/cvpr52734.2025.02154"
+      ]
+    },
+    {
+      "term": "DILUT difference indexed",
+      "mode": "title",
+      "reason": "seed",
+      "ids": [
+        "https://doi.org/10.48550/arxiv.2612.17971"
+      ]
+    },
+    {
+      "term": "compression of lookup tables",
+      "mode": "title",
+      "reason": "seed",
+      "ids": [
+        "https://doi.org/10.48550/arxiv.2609.36634",
+        "https://doi.org/10.1109/dsd.2014.53",
+        "https://doi.org/10.1364/ao.47.005986",
+        "https://doi.org/10.1145/3626202.3637575",
+        "https://doi.org/10.1109/lsp.2005.862604",
+        "https://doi.org/10.1016/b978-187870747-5/50010-1"
+      ]
+    },
+    {
+      "term": "purifying interaction effects functional ANOVA",
+      "mode": "title",
+      "reason": "seed",
+      "ids": [
+        "https://doi.org/10.48550/arxiv.1911.04974"
+      ]
+    },
+    {
+      "term": "additive model identifiability equivalence class encoding",
+      "mode": "title",
+      "reason": "model round 1",
+      "ids": []
+    },
+    {
+      "term": "additive model identifiability equivalence class encoding",
+      "mode": "fulltext",
+      "reason": "model round 1",
+      "ids": [
+        "https://openalex.org/W3026916487",
+        "https://doi.org/10.48550/arxiv.1911.04974",
+        "https://doi.org/10.1214/19-aos1878",
+        "https://doi.org/10.48550/arxiv.1802.06310",
+        "https://doi.org/10.48550/arxiv.2404.05148",
+        "https://doi.org/10.52202/075280-2186"
+      ]
+    },
+    {
+      "term": "lossless LUT compression additive decomposition",
+      "mode": "title",
+      "reason": "model round 1",
+      "ids": []
+    },
+    {
+      "term": "lossless LUT compression additive decomposition",
+      "mode": "fulltext",
+      "reason": "model round 1",
+      "ids": [
+        "https://doi.org/10.3390/app16062873",
+        "https://doi.org/10.48550/arxiv.2608.15602",
+        "https://doi.org/10.1007/978-3-032-37556-8_21",
+        "https://openalex.org/W2963044948",
+        "https://doi.org/10.1155/2013/825673",
+        "https://doi.org/10.48550/arxiv.2405.13155"
+      ]
+    },
+    {
+      "term": "functional ANOVA pure interaction effects compression",
+      "mode": "title",
+      "reason": "model round 1",
+      "ids": []
+    },
+    {
+      "term": "functional ANOVA pure interaction effects compression",
+      "mode": "fulltext",
+      "reason": "model round 1",
+      "ids": [
+        "https://doi.org/10.48550/arxiv.2412.17152",
+        "https://doi.org/10.1016/j.joca.2004.08.004",
+        "https://doi.org/10.48550/arxiv.2007.00823",
+        "https://doi.org/10.82308/272",
+        "https://doi.org/10.1080/14992020902971349",
+        "https://doi.org/10.3171/2014.11.jns141741"
+      ]
+    },
+    {
+      "term": "identifiable additive decomposition lossless table encoding",
+      "mode": "title",
+      "reason": "model round 2",
+      "ids": []
+    },
+    {
+      "term": "identifiable additive decomposition lossless table encoding",
+      "mode": "fulltext",
+      "reason": "model round 2",
+      "ids": [
+        "https://doi.org/10.1007/s11222-023-10323-2",
+        "https://doi.org/10.3390/e27080864",
+        "https://doi.org/10.1109/lsp.2026.3695827",
+        "https://doi.org/10.5281/zenodo.20434628",
+        "https://openalex.org/W7238583630",
+        "https://doi.org/10.48550/arxiv.2612.08099"
+      ]
+    },
+    {
+      "term": "canonical additive representation lookup table compression",
+      "mode": "title",
+      "reason": "model round 2",
+      "ids": []
+    },
+    {
+      "term": "canonical additive representation lookup table compression",
+      "mode": "fulltext",
+      "reason": "model round 2",
+      "ids": [
+        "https://doi.org/10.4230/lipics.esa.2024.54",
+        "https://doi.org/10.5281/zenodo.23484547",
+        "https://doi.org/10.48550/arxiv.2608.03229",
+        "https://doi.org/10.1109/access.2021.3101578",
+        "https://doi.org/10.5281/zenodo.20880424",
+        "https://doi.org/10.48550/arxiv.2606.03191"
+      ]
+    },
+    {
+      "term": "main effect interaction equivalence lookup table storage",
+      "mode": "title",
+      "reason": "model round 2",
+      "ids": []
+    },
+    {
+      "term": "main effect interaction equivalence lookup table storage",
+      "mode": "fulltext",
+      "reason": "model round 2",
+      "ids": [
+        "https://doi.org/10.1007/s11023-013-9333-3",
+        "https://doi.org/10.1007/s00202-026-03724-9",
+        "https://openalex.org/W2401312578",
+        "https://doi.org/10.71781/11085",
+        "https://doi.org/10.5451/unibas-007115625",
+        "https://openalex.org/W185182475"
+      ]
+    }
+  ],
+  "sources": {
+    "P1": {
+      "title": "ShiftLUT: Spatial Shift Enhanced Look-Up Tables for Efficient Image Restoration",
+      "year": 2026,
+      "link": "https://doi.org/10.1109/cvpr54509.2026.02795"
+    },
+    "P2": {
+      "title": "Look-Up Table Compression for Efficient Image Restoration",
+      "year": 2024,
+      "link": "https://doi.org/10.1109/cvpr52733.2024.02458"
+    },
+    "P3": {
+      "title": "TinyLUT: Tiny Look-Up Table for Efficient Image Restoration at the Edge",
+      "year": 2024,
+      "link": "https://doi.org/10.52202/079017-2709"
+    },
+    "P5": {
+      "title": "Toward DNN of LUTs: Learning Efficient Image Restoration With Multiple Look-Up Tables",
+      "year": 2024,
+      "link": "https://doi.org/10.1109/tpami.2024.3401048"
+    },
+    "P6": {
+      "title": "AutoLUT: LUT-Based Image Super-Resolution with Automatic Sampling and Adaptive Residual Learning",
+      "year": 2025,
+      "link": "https://doi.org/10.1109/cvpr52734.2025.02154"
+    },
+    "P8": {
+      "title": "IQ-LUT: Interpolated and Quantized LUT for Efficient Image Super-Resolution",
+      "year": 2026,
+      "link": "https://doi.org/10.1109/icassp55912.2026.11461965"
+    },
+    "P9": {
+      "title": "DILUT: Difference-Indexed Look-Up Tables for Efficient Image Restoration",
+      "year": 2026,
+      "link": "https://doi.org/10.48550/arxiv.2612.17971"
+    },
+    "P10": {
+      "title": "Lossless Compression of Lookup Tables for Hardware Applications",
+      "year": 2026,
+      "link": "https://doi.org/10.48550/arxiv.2609.36634"
+    },
+    "P11": {
+      "title": "Compression of Lookup Table for Piecewise Polynomial Function Evaluation",
+      "year": 2014,
+      "link": "https://doi.org/10.1109/dsd.2014.53"
+    },
+    "P12": {
+      "title": "Fast generation of three-dimensional video holograms by combined use of data compression and lookup table techniques",
+      "year": 2008,
+      "link": "https://doi.org/10.1364/ao.47.005986"
+    },
+    "P13": {
+      "title": "CompressedLUT: An Open Source Tool for Lossless Compression of Lookup Tables for Function Evaluation and Beyond",
+      "year": 2024,
+      "link": "https://doi.org/10.1145/3626202.3637575"
+    },
+    "P14": {
+      "title": "Lossless compression of hyperspectral images using lookup tables",
+      "year": 2006,
+      "link": "https://doi.org/10.1109/lsp.2005.862604"
+    },
+    "P16": {
+      "title": "Purifying Interaction Effects with the Functional ANOVA: An Efficient Algorithm for Recovering Identifiable Additive Models",
+      "year": 2019,
+      "link": "https://doi.org/10.48550/arxiv.1911.04974"
+    },
+    "P23": {
+      "title": "FluxBin: Flexible LUT-based Ultra-low-bit LLM Inference by Algorithm-Kernel Synergy",
+      "year": 2026,
+      "link": "https://doi.org/10.48550/arxiv.2608.15602"
+    },
+    "P28": {
+      "title": "Unifying Feature-Based Explanations with Functional ANOVA and Cooperative Game Theory",
+      "year": 2025,
+      "link": "https://doi.org/10.48550/arxiv.2412.17152"
+    },
+    "P40": {
+      "title": "Invertible Bloom Lookup Tables with Less Memory and Randomness",
+      "year": 2023,
+      "link": "https://doi.org/10.4230/lipics.esa.2024.54"
+    },
+    "P47": {
+      "title": "Experimental validation of lookup table-based abstraction of motor control for equivalent-circuit electric vehicle simulations",
+      "year": 2026,
+      "link": "https://doi.org/10.1007/s00202-026-03724-9"
+    }
+  }
+}
